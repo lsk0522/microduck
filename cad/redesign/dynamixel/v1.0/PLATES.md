@@ -1,8 +1,12 @@
 # 판재 4종 — 주문 메모 (다이나믹셀 v1.0)
 
+**가공 도면 (2026-12-12)**: [`drawings/plates_drawing_set.pdf`](drawings/plates_drawing_set.pdf) — 표지(부품 목록·1:1 외곽·50 mm 자) + 판마다 1장
+(MD-DXL-P01–P04: 세로좌표 치수, 구멍표·공차, 외곽 꼭짓점표, 두께, 주기, 표제란, 척도대로 A4). 판마다 같은 도면이 `parts/<판>/<판>.pdf`.
+도면은 주문 DXF 를 그대로 읽어 그린다: `python cad/redesign/tools/make_plate_drawings.py cad/redesign/dynamixel/v1.0 <커밋>`.
+
 | 부품 | 수량 | 두께 | 외형 (mm) | 구멍 | 질량/장 | 파일 |
 |---|---|---|---|---|---|---|
-| upper_leg_rigidity_plate | 2 | 1.0 | 57.78 × 44.00 | Ø19 ×2, Ø2.2 ×4, 장공 6×13.5·6×16, 무릎 여유 홈 | 2.34 g | `parts/upper_leg_rigidity_plate/` |
+| upper_leg_rigidity_plate | 2 | 1.0 | 57.78 × 44.00 | Ø19 ×2, Ø2.2 ×4, 장공 6×13.5·6×16 | 2.77 g | `parts/upper_leg_rigidity_plate/` |
 | trunk_base | 1 | 1.0 | 36.15 × 57.00 | Ø19 ×2, Ø2.3 ×4, 장공 6×12 | 3.61 g | `parts/trunk_base/` |
 | bearing_roll | 2 | 1.0 | 23.20 × 40.20 | Ø19 ×1, Ø2.2 ×4 | 1.58 g | `parts/bearing_roll/` |
 | neck | 2 | 2.0 | 24.30 × 13.30 | Ø2.3 ×4 | 1.56 g | `parts/neck/` |

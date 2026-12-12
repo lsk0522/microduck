@@ -4,7 +4,8 @@
     예) ... make_plate_outputs.py cad/redesign/dynamixel/v1.0
 
 입력: tools/build/<part>_loops.json (Fusion 스크립트 dyn_90_export.py가 만든 것)
-출력: <버전 폴더>/parts/<part>/<part>.dxf, <part>.pdf, tools/build/<part>_check.json
+출력: <버전 폴더>/parts/<part>/<part>.dxf, tools/build/<part>_check.json·_check.pdf
+      → 끝에 make_plate_drawings.py 로 주문용 도면 <part>.pdf + drawings/plates_drawing_set.pdf
 DXF 규칙: 단위 mm, 외곽 = 닫힌 LWPOLYLINE(원호는 bulge) 레이어 OUTLINE, 원 구멍 = CIRCLE 레이어 HOLES,
           장공 = 닫힌 LWPOLYLINE 레이어 HOLES, 치수·문자 없음. 왼쪽 아래 = (0,0).
 """
@@ -257,7 +258,7 @@ def main(vdir, parts):
         res, P, holes = check(data)
         res['size'] = [round(W, 3), round(H, 3)]
         res['mass_g'] = round(data['mass_g'], 3)
-        draw_pdf(data, res, P, holes, W, H, OUTD / f'{name}.pdf')
+        draw_pdf(data, res, P, holes, W, H, BUILD / f'{name}_check.pdf')   # 가공 검사 그림 (주문 도면은 make_plate_drawings.py)
         (BUILD / f'{name}_check.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
         # DXF 재측정 (내보낸 파일이 맞는지)
         doc = ezdxf.readfile(OUTD / f'{name}.dxf')
@@ -276,3 +277,6 @@ def main(vdir, parts):
 if __name__ == '__main__':
     vd = Path(sys.argv[1]); vd = vd if vd.is_absolute() else ROOT / vd
     main(vd, sys.argv[2:] or PARTS)
+    # 주문용 가공 도면 (DXF 를 읽어 그림): parts/<part>/<part>.pdf + drawings/plates_drawing_set.pdf
+    import subprocess
+    subprocess.run([sys.executable, str(HERE / 'make_plate_drawings.py'), str(vd)], check=False)
