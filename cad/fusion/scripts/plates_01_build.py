@@ -9,7 +9,7 @@
 - 외곽 = 모든 구멍 둘레에 (구멍 반지름 + e_edge) 원호를 두르고 바깥 접선으로 이은 볼록 외곽.
   → 구멍~테두리 거리가 항상 e_edge(=1.5t) 이상. 원호·접선은 구속돼 있어 매개변수를 바꾸면 따라온다.
 - 장공(upper_leg A·C, trunk 장공)은 관절축 기준 치수 구속. (원본 홈 B 자리는 볼록 외곽 밖이라 삭제)
-- 솔리드 돌출(두께 = 매개변수) 후 판금으로 변환, 재질 알루미늄 5052 지정.
+- 솔리드 돌출(두께 = 매개변수) 후 판금으로 변환, 재질 알루미늄 6061 지정 (2026-12-12 5052 → 6061).
 """
 import adsk.core, adsk.fusion, math
 
@@ -424,7 +424,7 @@ def find_material(app, des):
     for lib in app.materialLibraries:
         for i in range(lib.materials.count):
             m = lib.materials.item(i)
-            if '5052' in m.name:
+            if '6061' in m.name:
                 return m
     for lib in app.materialLibraries:
         for i in range(lib.materials.count):

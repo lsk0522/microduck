@@ -1,8 +1,8 @@
 ﻿번호,부품명,무엇인지,분류,수량,재질·규격,들어가는 곳,부피 cm³,질량 g/개,파일 (parts/<부품명>/),비고
-1,trunk_base,몸통 바닥판. 좌우 hip_yaw XL330을 받치고 Ø19 구멍으로 혼·베어링이 지나감,판재,1,알루미늄 5052-H32 1.0 mm,몸통,1.35,3.61,"trunk_base.dxf, trunk_base.pdf, trunk_base.step, trunk_base.stl",레이저/워터젯. DXF·PDF 도면
-2,bearing_roll,고관절 롤 베어링판 (고관절 앞면 수직판). 좌우 같은 부품,판재,2,알루미늄 5052-H32 1.0 mm,"왼쪽 고관절 yaw, 오른쪽 고관절 yaw",0.59,1.58,"bearing_roll.dxf, bearing_roll.pdf, bearing_roll.step, bearing_roll.stl",원본 위치결정 핀 생략
-3,upper_leg_rigidity_plate,"허벅지 보강판 (허벅지 바깥 옆면, hip_pitch·knee 서보를 잇는 측판). 좌우 같은 부품",판재,2,알루미늄 5052-H32 1.0 mm,"왼쪽 허벅지, 오른쪽 허벅지",1.03,2.77,"upper_leg_rigidity_plate.dxf, upper_leg_rigidity_plate.pdf, upper_leg_rigidity_plate.step, upper_leg_rigidity_plate.stl",가공용 외곽 (구멍 + 1.5t), 무릎 홈 없음 (원작대로)
-4,neck,"목 옆판 (목 서보 2개를 잇는 판, 양옆 2장)",판재,2,알루미늄 5052-H32 2.0 mm,목,0.58,1.56,"neck.dxf, neck.pdf, neck.step, neck.stl",테두리 1.5t로 외형 확대 24.3×13.3
+1,trunk_base,몸통 바닥판. 좌우 hip_yaw XL330을 받치고 Ø19 구멍으로 혼·베어링이 지나감,판재,1,알루미늄 A6061-T6 1.0 mm,몸통,1.35,3.64,"trunk_base.dxf, trunk_base.pdf, trunk_base.step, trunk_base.stl",레이저/워터젯. DXF·PDF 도면
+2,bearing_roll,고관절 롤 베어링판 (고관절 앞면 수직판). 좌우 같은 부품,판재,2,알루미늄 A6061-T6 1.0 mm,"왼쪽 고관절 yaw, 오른쪽 고관절 yaw",0.59,1.59,"bearing_roll.dxf, bearing_roll.pdf, bearing_roll.step, bearing_roll.stl",원본 위치결정 핀 생략
+3,upper_leg_rigidity_plate,"허벅지 보강판 (허벅지 바깥 옆면, hip_pitch·knee 서보를 잇는 측판). 좌우 같은 부품",판재,2,알루미늄 A6061-T6 1.0 mm,"왼쪽 허벅지, 오른쪽 허벅지",1.03,2.79,"upper_leg_rigidity_plate.dxf, upper_leg_rigidity_plate.pdf, upper_leg_rigidity_plate.step, upper_leg_rigidity_plate.stl",가공용 외곽 (구멍 + 1.5t), 무릎 홈 없음 (원작대로)
+4,neck,"목 옆판 (목 서보 2개를 잇는 판, 양옆 2장)",판재,2,알루미늄 A6061-T6 2.0 mm,목,0.58,1.58,"neck.dxf, neck.pdf, neck.step, neck.stl",테두리 1.5t로 외형 확대 24.3×13.3
 5,right_shell,몸통 오른쪽 외피(셸),출력(경질),1,ABS 플라스틱 (크림),몸통,11.31,11.99,"right_shell.step, right_shell.stl",
 6,left_shell,몸통 왼쪽 외피(셸),출력(경질),1,ABS 플라스틱 (크림),몸통,11.38,12.07,"left_shell.step, left_shell.stl",
 7,power_support,몸통 전원부 지지대 (배터리·스위치·퓨즈 자리),출력(경질),1,ABS 플라스틱 (회색),몸통,10.49,11.12,"power_support.step, power_support.stl",

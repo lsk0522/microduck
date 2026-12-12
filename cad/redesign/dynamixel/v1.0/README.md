@@ -9,7 +9,7 @@
 | Fusion `개인/microduck_dynamixel_v1.0/1_microduck_dynamixel_v1.0` | **어셈블리** (몸체 15 = MJCF 바디, 관절 14 = MJCF 관절, 부품 70개 배치) |
 | Fusion `개인/microduck_dynamixel_v1.0/parts/<부품>` | 출력 부품 26종 부품 문서 (어셈블리가 참조) |
 | `parts/<부품>/` | 부품별 STEP·STL(mm) — 판재는 + DXF(주문용)·PDF(치수 도면) |
-| `drawings/plates_drawing_set.pdf` | 판재 4종 가공 도면 묶음 (표지 + 4장, `tools/make_plate_drawings.py`) |
+| `drawings/plates_drawing_set.pdf` | 판재 4종 가공 도면 (KS 양식 A3: 부품표 + 4장, A6061-T6, `tools/make_plate_drawings.py`) |
 | `BOM_dynamixel_v1.0.xlsx/.csv` | 부품마다 무엇인지·수량·재질·질량·파일 |
 | `mjcf/` | 새 부품 메시로 만든 MuJoCo 모델 (원본 구조·질량·센서 그대로) |
 | `verify/` | 검증 결과 (관절, 간섭, check_model) |

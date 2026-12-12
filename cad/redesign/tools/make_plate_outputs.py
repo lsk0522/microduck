@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE / 'build'
 ROOT = HERE.parents[2]
 PARTS = ['upper_leg_rigidity_plate', 'trunk_base', 'bearing_roll', 'neck']
-MAT_LABEL = '알루미늄 5052-H32 (대체: 6061-T6)'
+MAT_LABEL = '알루미늄 A6061-T6 (대체: STS304)'
 plt.rcParams['font.family'] = ['Malgun Gothic', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
@@ -237,7 +237,7 @@ def draw_pdf(data, res, P, holes, W, H, path):
     for xv in cols[1:-1]:
         tbx.plot([xv, xv], [0, 1], color='k', lw=0.8, transform=tbx.transAxes)
     tbx.plot([0, 1], [0.45, 0.45], color='k', lw=0.5, transform=tbx.transAxes)
-    top = [f"부품: {data['part']}", '재질: 알루미늄 5052-H32', f"두께 {data['thickness_mm']:.1f} mm  ×  수량 {data['qty']}", f"질량 {data['mass_g']:.2f} g/개 (CAD)"]
+    top = [f"부품: {data['part']}", '재질: 알루미늄 A6061-T6', f"두께 {data['thickness_mm']:.1f} mm  ×  수량 {data['qty']}", f"질량 {data['mass_g']:.2f} g/개 (CAD)"]
     bot = [data.get('track', 'Microduck 트랙 A (XL330, 원본 크기)'), f'외형 {W:.2f} × {H:.2f} mm', f"보기: {data['frame'][0]}-{data['frame'][1]} 평면", f'{datetime.date.today().isoformat()}  Fusion + Claude']
     for i in range(4):
         x = cols[i] + 0.008

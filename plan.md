@@ -155,7 +155,7 @@ sim2real 격차의 대부분은 액추에이터에서 생긴다(원본 README). 
 - **주의:** 공개 STL은 시뮬레이션용으로 내보낸 메시(`simplify_stls: true`)라서 일부 형상이 단순화되었을 수 있다.
   나사 구멍·끼워맞춤 공차가 없거나 부정확할 수 있으므로, 출력 전에 슬라이서에서 구멍 지름을 확인하고
   필요하면 재설계 단계의 수정본을 먼저 만든다.
-- **판재 4종**(허벅지 보강판 ×2, 몸통 바닥판, 고관절 롤 베어링판 ×2: 알루미늄 1 mm / 목판 ×2: 2 mm)은
+- **판재 4종**(허벅지 보강판 ×2, 몸통 바닥판, 고관절 롤 베어링판 ×2: 1 mm / 목판 ×2: 2 mm, 재질 **A6061-T6** — 2026-12-12 5052 에서 바꿈, 대체 STS304 는 +30 g 이라 비권장)은
   출력하지 않고 레이저 가공한다. **최신 가공 도면**(표지 + 4장, 2026-12-12): [`cad/redesign/dynamixel/v1.0/drawings/plates_drawing_set.pdf`](cad/redesign/dynamixel/v1.0/drawings/plates_drawing_set.pdf),
   주문 DXF는 `cad/redesign/dynamixel/v1.0/parts/<판>/<판>.dxf` ([`PLATES.md`](cad/redesign/dynamixel/v1.0/PLATES.md)).
   `cad/plates/dynamixel/`은 원본에서 뽑은 참고용 DXF (가공용 외곽 수정 전). 설명은 [`cad/FUSION_REDESIGN.md`](cad/FUSION_REDESIGN.md) 6절.
