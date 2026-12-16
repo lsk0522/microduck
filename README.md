@@ -24,7 +24,7 @@ Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개�
 |---|---|
 | 다이나믹셀 트랙 전체 계획 (결정 사항, 단계별 구현, 시뮬레이션, 학습) | [`plan.md`](plan.md) |
 | 일반 서보 트랙 계획 (토크 분석, 1.5배 설계, 피드백 개조, Pi 제어, 재학습) | [`plan-hobby-servo.md`](plan-hobby-servo.md) |
-| 부품·가격·구매 링크 (3개 버전 비교) | [`bom/BOM.xlsx`](bom/BOM.xlsx), [`bom/BOM.csv`](bom/BOM.csv), [`bom/BOM_hobby_servo.csv`](bom/BOM_hobby_servo.csv) |
+| 부품·가격·구매 링크 (3개 버전 비교, 알리 우선 · 디바이스마트·네이버 최저가 비교 칸) | [`bom/BOM.xlsx`](bom/BOM.xlsx), [`bom/BOM.csv`](bom/BOM.csv), [`bom/BOM_hobby_servo.csv`](bom/BOM_hobby_servo.csv) |
 | **조립 가이드 PDF** (나사 BOM 126개, 16단계, 1:1 하드웨어 도면, 기하 검증) | [`docs/assembly/`](docs/assembly/) |
 | 서보 원점(2048)·혼 방향, 배선도, 부품 배치도, 제어 방법, 시뮬레이션 방법 | [`docs/assembly/OPERATION.md`](docs/assembly/OPERATION.md) |
 | Fusion + Claude로 CAD 재설계하는 방법 | [`cad/FUSION_REDESIGN.md`](cad/FUSION_REDESIGN.md) |
@@ -42,7 +42,7 @@ Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개�
 **완료**
 - 원본 조사: Pollen 런타임·학습 코드에서 하드웨어 사양 정리 (서보 버스, IMU 블록, 레지스터, 전원)
 - 원본 CAD 자료 확보: MJCF·STL 43종, 부품 치수표, 관절 위치·축·링크 길이
-- BOM 3개 버전 (구매 링크, 가격 확인/추정 구분, 환율·예비 입력칸)
+- BOM 3개 버전 (구매 링크, 가격 확인/추정 구분, 환율·예비 입력칸). 구매 원칙: 알리에서 최저가면 알리, 국내는 디바이스마트·네이버 중 싼 곳 — 품목마다 세 곳 링크와 가격 입력칸, 입력하면 최저 구매처 자동 선택
 - 판재 4종 DXF (트랙 A)
 - 모델 점검 도구 (질량, 자세 유지 토크 vs 서보 5종)
 - 계획 문서 3종 (트랙 A, 트랙 B, Fusion 재설계)

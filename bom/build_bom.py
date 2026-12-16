@@ -11,6 +11,10 @@ BOM을 고칠 때는 이 파일의 ITEMS만 수정하고 다시 실행한다:
 각 품목의 o / os / c = 오리지널 수량 / 오리지널 예비 / 저렴한 버전 수량 (0이면 해당 구성에서 제외).
 
 가격 원칙: 쿠폰·회원 할인 없이 **정가 기준 최저가 판매처**.
+구매처 원칙 (2026-12-16): **알리익스프레스에서 살 수 있고 최저가면 알리**, 국내는 **디바이스마트·네이버쇼핑** 중 싼 곳.
+- 품목마다 알리·디바이스마트·네이버 최저가순 검색 링크를 둔다 (LINKQ). xlsx의 '알리(원)·디바이스마트(원)·네이버(원)' 칸에
+  배송비 포함 가격을 적으면 '적용 단가'와 '최저 구매처'가 자동으로 바뀐다 (빈 칸이면 기준 단가).
+- 예외: 정품·전용 판매처 (로보티즈 공식몰, LCSC, JLCPCB, 판재 가공), 알리 품질 위험 품목 (microSD, 배터리, Xbox 패드).
 - 확인 = 2026-10-29 판매 페이지에서 직접 확인한 가격 (로보티즈 4품목·Radxa 재고는 2026-11-09 다시 확인)
 - 추정 = 시세 추정. 링크유형이 '검색'이면 최저가순 검색 결과로 연결되니 구매 전 확인
 - 통화가 USD인 항목은 xlsx의 환율 셀로 원화 환산
@@ -40,9 +44,15 @@ def ali(q: str) -> str:
     return f"https://www.aliexpress.com/w/wholesale-{quote(q.replace(' ', '-'))}.html?SortType=price_asc"
 
 
+def dm(q: str) -> str:
+    """디바이스마트 검색."""
+    return f"https://www.devicemart.co.kr/goods/search?keyword={quote_plus(q)}"
+
+
 ROBOTIS = "로보티즈 공식몰"
 NAVER = "네이버쇼핑 최저가"
 ALI = "알리익스프레스"
+DEVICEMART = "디바이스마트"
 
 ITEMS = [
     # ── 구동 ──────────────────────────────────────────────
@@ -260,6 +270,99 @@ ITEMS_HOBBY = [
          memo="발바닥"),
 ]
 
+# ── 사이트별 검색어 · 알리 기본 구매처 ─────────────────────────
+# 품목 이름 → (알리 검색어, 국내 검색어, 링크를 둘 사이트). 사이트: a=알리, d=디바이스마트, n=네이버
+LINKQ = {
+    # 다이나믹셀 (로보티즈 공식몰 기준, 국내 재판매처만 비교)
+    "다이나믹셀 서보": (None, "XL330-M288-T", "dn"),
+    "서보 설정 인터페이스": (None, "U2D2 로보티즈", "dn"),
+    "U2D2 전원 허브": (None, "U2D2 PHB", "dn"),
+    "서보 케이블 추가": (None, "로봇케이블 X3P 180mm", "dn"),
+    "USB-TTL 변환기 (U2D2 대용)": ("CP2102 USB TTL module", "CP2102 USB TTL", "adn"),
+    "버스 케이블 250 mm": ("JST EH 2.5mm 3pin cable 250mm double end", "JST EH 3핀 케이블 250mm", "adn"),
+    "버스 케이블 자작": ("JST EH 2.5mm 3pin cable double end", "JST EH 3핀 케이블", "adn"),
+    "메인 SBC": ("Radxa Zero 3W", "Radxa Zero 3W", "adn"),
+    "방열판": ("Radxa Zero 3W heatsink", "Radxa Zero 3W 방열판", "adn"),
+    "microSD": (None, "microSD 32GB A1", "dn"),
+    "몸통 IMU": ("LSM6DSV16X module", "LSM6DSV16X", "adn"),
+    "IMU 브리지 MCU": ("ESP32-C3 SuperMini", "ESP32-C3 SuperMini", "adn"),
+    "ToF 8×8 깊이센서": ("VL53L8CX module", "VL53L8CX", "adn"),
+    "카메라": ("IMX219 M12 camera module", "IMX219 카메라 모듈", "adn"),
+    "CSI 케이블": ("22pin to 15pin CSI cable", "22핀 15핀 CSI 케이블", "adn"),
+    "스피커": ("speaker 3525 8ohm 1W", "스피커 8옴 1W 3525", "adn"),
+    "마이크": ("INMP441 MEMS microphone module", "MEMS 마이크 모듈", "adn"),
+    "배터리+충전기": ("NP-F550 battery charger", "NP-F550 호환 배터리 충전기 세트", "adn"),
+    "배터리 플레이트": ("NP-F battery plate holder", "NP-F 배터리 플레이트", "adn"),
+    "5V 강압 모듈": ("MP1584EN step down module", "MP1584EN 강압 모듈", "adn"),
+    "전원 스위치": ("mini rocker switch 6A", "미니 로커스위치", "adn"),
+    "퓨즈": ("mini blade fuse holder 5A", "미니 블레이드 퓨즈 홀더", "adn"),
+    "버스 허브 (자작)": ("JST EH 2.5mm 3pin PCB connector", "JST EH 3핀 기판 커넥터", "adn"),
+    "전원 배선": ("20AWG silicone wire", "실리콘 전선 20AWG", "adn"),
+    "커넥터": ("XT30 connector", "XT30 커넥터", "adn"),
+    "다이나믹셀 커넥터": ("JST EH 2.5mm 3pin header", "JST EH 3핀 헤더", "adn"),
+    "볼베어링 (대)": ("16x22x4 bearing 6704ZZ", "16x22x4 베어링", "adn"),
+    "볼베어링 (소)": ("10x15x3 bearing", "10x15x3 베어링", "adn"),
+    "볼트 키트": ("M2 M2.5 M3 screw kit", "M2 M2.5 볼트 세트", "adn"),
+    "보드 스페이서": ("M2.5 brass standoff kit", "M2.5 황동 스페이서 세트", "adn"),
+    "인서트 너트 (선택)": ("M2 heat set insert", "M2 인서트 너트", "adn"),
+    "경질 필라멘트": ("PETG filament 1kg 1.75mm", "PETG 필라멘트 1kg", "adn"),
+    "연질 필라멘트": ("TPU 95A filament 1.75mm", "TPU 95A 필라멘트", "adn"),
+    "게임패드": (None, "Xbox 무선 컨트롤러", "dn"),
+    # 일반 서보 버전
+    "다리·목 서보": ("MG996R servo", "MG996R", "adn"),
+    "머리·부리 서보": ("MG90S servo", "MG90S", "adn"),
+    "알루미늄 서보 혼": ("25T aluminum servo horn", "25T 알루미늄 서보혼", "adn"),
+    "서보 연장선": ("servo extension cable 30cm", "서보 연장 케이블", "adn"),
+    "메인 컴퓨터": (None, "라즈베리파이 제로 2W", "dn"),
+    "IMU": ("BNO085 module", "BNO085", "adn"),
+    "위치 피드백 ADC": ("ADS1115 module", "ADS1115", "adn"),
+    "피드백 배선": ("AWG30 wire wrap", "AWG30 랩핑 와이어", "adn"),
+    "PWM 드라이버": ("PCA9685 servo driver", "PCA9685", "adn"),
+    "만능기판·헤더": ("double sided prototype PCB", "만능기판 양면", "adn"),
+    "배터리": (None, "2S 리포 2200mAh", "dn"),
+    "충전기": ("2S 3S lipo balance charger", "리포 밸런스 충전기", "adn"),
+    "서보 전원": ("UBEC 6V 10A", "UBEC 6V 10A", "adn"),
+    "머리 서보·Pi 전원": ("MP1584EN step down module", "MP1584EN 강압 모듈", "adn"),
+    "전해 커패시터": ("2200uF 16V capacitor", "2200uF 16V 콘덴서", "adn"),
+    "스위치·퓨즈·커넥터": ("XT60 rocker switch blade fuse holder", "블레이드 퓨즈 홀더 15A", "adn"),
+    "관절 지지 베어링": ("623ZZ bearing", "623ZZ 베어링", "adn"),
+}
+# 알리를 기준 구매처로 바꾸는 품목 (알리에서 흔하고 보통 가장 쌈). 기준 단가는 그대로 두고, 실제 가격은 비교 칸에서 확인
+ALI_FIRST = {
+    "USB-TTL 변환기 (U2D2 대용)", "버스 케이블 250 mm", "버스 케이블 자작", "IMU 브리지 MCU", "스피커", "마이크",
+    "5V 강압 모듈", "전원 스위치", "퓨즈", "버스 허브 (자작)", "전원 배선", "보드 스페이서",
+    "경질 필라멘트", "연질 필라멘트",
+    "머리·부리 서보", "위치 피드백 ADC", "피드백 배선", "PWM 드라이버", "만능기판·헤더", "서보 전원",
+    "머리 서보·Pi 전원", "전해 커패시터", "스위치·퓨즈·커넥터",
+}
+# 알리에서 사지 않는 이유 (메모 앞에 붙임)
+NO_ALI = {
+    "microSD": "알리 제외: 용량을 속인 가짜가 많다.",
+    "배터리+충전기": "국내 권장: 알리 NP-F 배터리는 용량 과장이 흔하고 리튬 배송 제한이 있다. 알리 칸은 비교용.",
+    "게임패드": "알리 제외: Xbox 정품이 아닌 호환품이 대부분.",
+    "배터리": "알리 제외: 리포 배터리는 항공 배송 제한.",
+}
+
+
+def _apply_links(items: list) -> None:
+    for it in items:
+        q, qk, sites = LINKQ.get(it["name"], (None, None, ""))
+        it["l_ali"] = ali(q) if q and "a" in sites else ""
+        it["l_dm"] = dm(qk) if qk and "d" in sites else ""
+        it["l_nv"] = naver(qk) if qk and "n" in sites else ""
+        if it["name"] in ALI_FIRST and it["l_ali"]:
+            it["shop"], it["url"], it["kind"] = ALI, it["l_ali"], "검색"
+        if it["name"] in NO_ALI and not it["memo"].startswith(NO_ALI[it["name"]]):
+            it["memo"] = (NO_ALI[it["name"]] + " " + it["memo"]).strip()
+        # 대안 칸에서 세 사이트 링크와 겹치는 것은 지운다
+        alt = [a for a in it["alt"].split(" / ") if a and not a.startswith(("알리:", "네이버:", "알리 저가 모듈:"))]
+        it["alt"] = " / ".join(alt)
+
+
+_apply_links(ITEMS)
+_apply_links(ITEMS_HOBBY)
+
+
 VERSIONS = [
     ("오리지널", ITEMS, "o", "os",
      "다이나믹셀 · Pollen Microduck 하드웨어 그대로: 15축(부리 포함), ToF·카메라·오디오, U2D2, 게임패드, 예비 부품."),
@@ -268,8 +371,12 @@ VERSIONS = [
     ("일반 서보 버전", ITEMS_HOBBY, "h", "hs",
      "MG996R ×11 + MG90S ×4, 1.5배 확대, Raspberry Pi + PCA9685 + ADS1115 위치 피드백 개조. plan-hobby-servo.md 참고."),
 ]
-HEAD = ["분류", "품목", "규격/모델", "수량", "예비", "총수량", "단가", "통화", "단가(원)", "합계(원)",
-        "가격근거", "구매처", "구매 링크", "링크유형", "대안 구매처", "메모"]
+HEAD = ["분류", "품목", "규격/모델", "수량", "예비", "총수량", "기준 단가", "통화", "기준가(원)",
+        "알리(원)", "디바이스마트(원)", "네이버(원)", "적용 단가(원)", "합계(원)",
+        "가격근거", "기준 구매처", "최저 구매처", "알리 링크", "디바이스마트 링크", "네이버 링크", "기준 링크",
+        "대안·비고", "메모"]
+# 열: A 분류 … I 기준가(원) | J 알리 K 디바이스마트 L 네이버 (입력) | M 적용 단가 N 합계 | O 가격근거 P 기준 구매처 Q 최저 구매처
+#     R·S·T 사이트 링크 U 기준 링크 V 대안 W 메모
 
 F_BASE = Font(name="Arial", size=10)
 F_BOLD = Font(name="Arial", size=10, bold=True)
@@ -286,17 +393,18 @@ def write_csv() -> None:
     with (HERE / "BOM.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["분류", "품목", "규격/모델", "오리지널_수량", "오리지널_예비", "저렴_수량", "단가", "통화",
-                    "가격근거", "구매처", "구매링크", "링크유형", "대안", "메모"])
+                    "가격근거", "구매처", "구매링크", "링크유형", "알리", "디바이스마트", "네이버", "대안", "메모"])
         for it in ITEMS:
             w.writerow([it["cat"], it["name"], it["spec"], it["o"], it["os"], it["c"], it["price"], it["cur"],
-                        it["src"], it["shop"], it["url"], it["kind"], it["alt"], it["memo"]])
+                        it["src"], it["shop"], it["url"], it["kind"], it["l_ali"], it["l_dm"], it["l_nv"],
+                        it["alt"], it["memo"]])
     with (HERE / "BOM_hobby_servo.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["분류", "품목", "규격/모델", "수량", "예비", "단가", "통화", "가격근거", "구매처", "구매링크",
-                    "링크유형", "대안", "메모"])
+                    "링크유형", "알리", "디바이스마트", "네이버", "대안", "메모"])
         for it in ITEMS_HOBBY:
             w.writerow([it["cat"], it["name"], it["spec"], it["h"], it["hs"], it["price"], it["cur"], it["src"],
-                        it["shop"], it["url"], it["kind"], it["alt"], it["memo"]])
+                        it["shop"], it["url"], it["kind"], it["l_ali"], it["l_dm"], it["l_nv"], it["alt"], it["memo"]])
 
 
 def header(ws, row: int) -> None:
@@ -316,6 +424,9 @@ def version_sheet(wb, title: str, items: list, qk: str, sk: str | None, desc: st
     ws["A2"].font = F_NOTE
     ws["A3"] = "환율·예비 포함 여부는 '비교' 시트의 노란 칸에서 바꾼다. 쿠폰 할인·배송비 미반영."
     ws["A3"].font = F_NOTE
+    ws["A4"] = ("알리·디바이스마트·네이버 칸(노랑)에 배송비 포함 가격(원)을 적으면 적용 단가·최저 구매처가 자동으로 바뀐다. "
+                "빈 칸이면 기준 단가. 가격근거 '확인'인 기준가도 최저가 비교에 들어간다.")
+    ws["A4"].font = F_NOTE
     r0 = 5
     header(ws, r0)
     r = r0
@@ -325,43 +436,61 @@ def version_sheet(wb, title: str, items: list, qk: str, sk: str | None, desc: st
             continue
         r += 1
         spare = it[sk] if sk else 0
-        vals = [it["cat"], it["name"], it["spec"], q, spare, None, it["price"], it["cur"], None, None,
-                it["src"], it["shop"], it["url"], it["kind"], it["alt"], it["memo"]]
+        vals = [it["cat"], it["name"], it["spec"], q, spare, None, it["price"], it["cur"], None,
+                None, None, None, None, None,
+                it["src"], it["shop"], None, it["l_ali"], it["l_dm"], it["l_nv"], it["url"], it["alt"], it["memo"]]
         for i, v in enumerate(vals, 1):
             cell = ws.cell(r, i, v)
             cell.font = F_BLUE if i in (4, 5, 7) else F_BASE
             cell.border = Border(bottom=THIN)
-            cell.alignment = Alignment(vertical="top", wrap_text=i in (3, 15, 16))
+            cell.alignment = Alignment(vertical="top", wrap_text=i in (3, 22, 23))
         ws.cell(r, 6, f"=D{r}+E{r}*'비교'!$C$5").font = F_BASE
         ws.cell(r, 9, f"=IF(H{r}=\"USD\",G{r}*'비교'!$C$4,G{r})").font = F_BASE
-        ws.cell(r, 10, f"=F{r}*I{r}").font = F_BASE
+        for c in (10, 11, 12):   # 가격 입력 칸
+            cell = ws.cell(r, c)
+            cell.fill = YELLOW
+            cell.font = F_BLUE
+            cell.number_format = "#,##0"
+            link = vals[c + 7]
+            if not link:
+                cell.value = "—"
+                cell.fill = PatternFill(fill_type=None)
+                cell.font = F_NOTE
+                cell.alignment = Alignment(horizontal="center", vertical="top")
+        ws.cell(r, 13, f'=IF(COUNT(J{r}:L{r})=0,I{r},MIN(MIN(J{r}:L{r}),IF(O{r}="확인",I{r},1E+99)))').font = F_BOLD
+        ws.cell(r, 14, f"=F{r}*M{r}").font = F_BASE
+        ws.cell(r, 17, f'=IF(COUNT(J{r}:L{r})=0,P{r},IF(AND(O{r}="확인",I{r}<=MIN(J{r}:L{r})),P{r},'
+                       f'CHOOSE(MATCH(MIN(J{r}:L{r}),J{r}:L{r},0),"{ALI}","{DEVICEMART}","네이버쇼핑")))').font = F_BOLD
         ws.cell(r, 7).number_format = "#,##0.00" if it["cur"] == "USD" else "#,##0"
-        ws.cell(r, 9).number_format = "₩#,##0"
-        ws.cell(r, 10).number_format = "₩#,##0"
-        u = ws.cell(r, 13)
-        u.hyperlink = it["url"]
-        u.font = F_LINK
+        for c in (9, 13, 14):
+            ws.cell(r, c).number_format = "₩#,##0"
+        for c in (18, 19, 20, 21):
+            u = ws.cell(r, c)
+            if u.value:
+                u.hyperlink = u.value
+                u.value = {18: "알리", 19: "디바이스마트", 20: "네이버", 21: "열기"}[c]
+                u.font = F_LINK
         if "⚠" in it["memo"]:
-            for i in range(1, len(HEAD) + 1):
+            for i in (1, 2, 3, 15, 16, 22, 23):
                 ws.cell(r, i).fill = WARN
     first, last = r0 + 1, r
     r += 2
-    ws.cell(r, 9, "합계").font = F_BOLD
-    tot = ws.cell(r, 10, f"=SUM(J{first}:J{last})")
+    ws.cell(r, 13, "합계").font = F_BOLD
+    tot = ws.cell(r, 14, f"=SUM(N{first}:N{last})")
     tot.font = F_BOLD
     tot.number_format = "₩#,##0"
-    ws.cell(r + 1, 9, "서보 비중").font = F_BOLD
-    sh = ws.cell(r + 1, 10, f"=IFERROR(J{first}/J{r},0)")
+    ws.cell(r + 1, 13, "서보 비중").font = F_BOLD
+    sh = ws.cell(r + 1, 14, f"=IFERROR(N{first}/N{r},0)")
     sh.font = F_BOLD
     sh.number_format = "0.0%"
 
-    widths = [9, 24, 38, 6, 6, 7, 10, 6, 11, 12, 8, 22, 40, 8, 50, 60]
+    widths = [9, 24, 34, 6, 6, 7, 10, 6, 11, 10, 12, 10, 12, 12, 8, 20, 16, 7, 11, 8, 7, 40, 60]
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = ws.cell(r0 + 1, 3)
     ws.auto_filter.ref = f"A{r0}:{get_column_letter(len(HEAD))}{last}"
-    return {"total": f"'{title}'!$J${r}", "servo": f"'{title}'!$J${first}",
-            "rows": f"'{title}'!$J${first}:$J${last}", "cats": f"'{title}'!$A${first}:$A${last}"}
+    return {"total": f"'{title}'!$N${r}", "servo": f"'{title}'!$N${first}",
+            "rows": f"'{title}'!$N${first}:$N${last}", "cats": f"'{title}'!$A${first}:$A${last}"}
 
 
 def compare_sheet(ws, refs: dict) -> None:
@@ -435,6 +564,8 @@ def compare_sheet(ws, refs: dict) -> None:
     r += 2
     ws.cell(r, 1, "⚠ 2026-10-29 기준 Radxa Zero 3W(다이나믹셀 버전)·Pi Zero 2W(일반 서보 버전) 모두 일부 판매처 품절.").font = F_BOLD
     ws.cell(r + 1, 1, "가격근거 '확인' = 판매 페이지 정가 확인, '추정' = 시세 추정. 배송비 별도.").font = F_NOTE
+    ws.cell(r + 2, 1, "구매처 원칙: 알리에서 살 수 있고 최저가면 알리, 국내는 디바이스마트·네이버 중 싼 곳. "
+                      "각 버전 시트의 노란 칸(알리·디바이스마트·네이버 가격)을 채우면 합계가 최저가로 바뀐다.").font = F_NOTE
     for col, w in zip("ABCD", (18, 40, 40, 44)):
         ws.column_dimensions[col].width = w
 
