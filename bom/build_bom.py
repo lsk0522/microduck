@@ -4,7 +4,7 @@ BOM을 고칠 때는 이 파일의 ITEMS만 수정하고 다시 실행한다:
     python bom/build_bom.py
 
 세 가지 구성:
-- 오리지널      : 다이나믹셀, Pollen Microduck 하드웨어 그대로 (15축, ToF·카메라·오디오, 정품 인터페이스, 예비)
+- 오리지널      : 다이나믹셀, Pollen Microduck 하드웨어 그대로 (15축, ToF·카메라·오디오, 정품 인터페이스). 예비는 2026-12-16 결정으로 뺌
 - 저렴한 버전   : 다이나믹셀, 걷기에 필요한 것만 (14축·부리 고정, 센서·오디오·게임패드 제외, 예비 없음)
 - 일반 서보 버전: MG996R + MG90S, 1.5배 확대, Raspberry Pi + PCA9685 (ITEMS_HOBBY, plan-hobby-servo.md)
 
@@ -56,11 +56,11 @@ DEVICEMART = "디바이스마트"
 
 ITEMS = [
     # ── 구동 ──────────────────────────────────────────────
-    dict(cat="구동", name="다이나믹셀 서보", spec="ROBOTIS XL330-M288-T", o=15, os=1, c=14,
+    dict(cat="구동", name="다이나믹셀 서보", spec="ROBOTIS XL330-M288-T", o=15, os=0, c=14,
          price=26400, cur="KRW", src="확인", shop=ROBOTIS,
          url="https://www.robotis.com/shop/item.php?it_id=902-0163-000", kind="상품",
          alt="로보몰(동일가, 품절): https://robomall.co.kr/product/%EB%8B%A4%EC%9D%B4%EB%82%98%EB%AF%B9%EC%85%80-xl330-m288-t/21150/",
-         memo="준비기간 40일(2026-11-09 배송지연 표시) → 가장 먼저 주문. 동봉: X3P 180 mm 1가닥, M2×6 탭볼트 6, M2×8 탭볼트 10. 5만원 이상 무료배송. 저렴한 버전은 부리(ID 34) 생략 → 14개"),
+         memo="예비 없음(2026-12-16 결정): 고장 나면 재주문 준비기간 약 40일. 준비기간 40일(2026-11-09 배송지연 표시) → 가장 먼저 주문. 동봉: X3P 180 mm 1가닥, M2×6 탭볼트 6, M2×8 탭볼트 10. 5만원 이상 무료배송. 저렴한 버전은 부리(ID 34) 생략 → 14개"),
     dict(cat="구동", name="서보 설정 인터페이스", spec="ROBOTIS U2D2", o=1, os=0, c=0,
          price=36300, cur="KRW", src="확인", shop=ROBOTIS,
          url="https://www.robotis.com/shop/item.php?it_id=902-0132-000", kind="상품", alt="",
@@ -99,12 +99,12 @@ ITEMS = [
          price=6000, cur="KRW", src="추정", shop=NAVER, url=naver("microSD 32GB A1"), kind="검색", alt="",
          memo="eMMC 없는 저가 보드 선택 시. 보유 중이면 0원"),
     # ── 센서 ──────────────────────────────────────────────
-    dict(cat="센서", name="몸통 IMU", spec="SparkFun 6DoF LSM6DSV16X (Qwiic) SEN-21325", o=1, os=1, c=1,
+    dict(cat="센서", name="몸통 IMU", spec="SparkFun 6DoF LSM6DSV16X (Qwiic) SEN-21325", o=1, os=0, c=1,
          price=24.54, cur="USD", src="확인", shop="SparkFun",
          url="https://www.sparkfun.com/sparkfun-6dof-imu-breakout-lsm6dsv16x-qwiic.html", kind="상품",
          alt=f"알리 저가 모듈: {ali('LSM6DSV16X module')}",
          memo="원본과 같은 칩. 알리 저가 모듈을 찾으면 저렴한 버전은 그쪽으로"),
-    dict(cat="센서", name="IMU 브리지 MCU", spec="ESP32-C3 SuperMini", o=1, os=1, c=1,
+    dict(cat="센서", name="IMU 브리지 MCU", spec="ESP32-C3 SuperMini", o=1, os=0, c=1,
          price=3000, cur="KRW", src="추정", shop=NAVER, url=naver("ESP32-C3 SuperMini"), kind="검색",
          alt=f"알리: {ali('ESP32-C3 SuperMini')}", memo="버스 ID 200 슬레이브 펌웨어 (firmware/imu_to_dxl)"),
     dict(cat="센서", name="ToF 8×8 깊이센서", spec="Pololu VL53L8CX Carrier #3419", o=1, os=0, c=0,
@@ -127,14 +127,14 @@ ITEMS = [
     dict(cat="오디오", name="마이크", spec="MEMS 마이크 모듈", o=1, os=0, c=0,
          price=2000, cur="KRW", src="추정", shop=NAVER, url=naver("MEMS 마이크 모듈"), kind="검색", alt="", memo=""),
     # ── 전원 ──────────────────────────────────────────────
-    dict(cat="전원", name="배터리+충전기", spec="NP-F550 호환 2S 7.2V 배터리 + USB 충전기 세트", o=1, os=1, c=1,
+    dict(cat="전원", name="배터리+충전기", spec="NP-F550 호환 2S 7.2V 배터리 + USB 충전기 세트", o=1, os=0, c=1,
          price=25000, cur="KRW", src="추정", shop=NAVER, url=naver("NP-F550 호환 배터리 충전기 세트"), kind="검색",
          alt="NEEWER 4개+충전기 ₩163,000(확인): https://kr.neewer.com/products/neewer-4-packs-7-4v-2600mah-np-f550-replacement-batteries-66601510",
          memo="서보에 직결(6.6–8.2 V). 약 1시간 동작. 오리지널 예비 = 배터리 세트 1개 추가"),
     dict(cat="전원", name="배터리 플레이트", spec="NP-F 배터리 홀더 (리드선)", o=1, os=0, c=1,
          price=4000, cur="KRW", src="추정", shop=ALI, url=ali("NP-F battery plate holder"), kind="검색",
          alt=f"네이버: {naver('NP-F 배터리 플레이트')}", memo="출력물 power_support에 고정"),
-    dict(cat="전원", name="5V 강압 모듈", spec="MP1584EN 3A", o=1, os=1, c=1,
+    dict(cat="전원", name="5V 강압 모듈", spec="MP1584EN 3A", o=1, os=0, c=1,
          price=1500, cur="KRW", src="추정", shop=NAVER, url=naver("MP1584EN 강압 모듈"), kind="검색", alt="",
          memo="SBC·센서용. 출력 5.1V로 조정 후 연결"),
     dict(cat="전원", name="전원 스위치", spec="슬라이드/로커 스위치 5 A 이상", o=1, os=0, c=1,
@@ -152,7 +152,7 @@ ITEMS = [
          price=500, cur="KRW", src="추정", shop=ALI, url=ali("XT30 connector"), kind="검색", alt="",
          memo="저렴한 버전은 배터리 플레이트 리드선 직결"),
     # ── 버스 / PCB ─────────────────────────────────────────
-    dict(cat="버스·PCB", name="반이중 버퍼 IC", spec="SN74LVC2G241DCUR", o=1, os=2, c=1,
+    dict(cat="버스·PCB", name="반이중 버퍼 IC", spec="SN74LVC2G241DCUR", o=1, os=0, c=1,
          price=0.15, cur="USD", src="추정", shop="LCSC", url="https://www.lcsc.com/search?q=SN74LVC2G241", kind="검색",
          alt="", memo="ROBOTIS 레퍼런스 반이중 회로. 1단계는 변환기판에 납땜"),
     dict(cat="버스·PCB", name="자작 HAT PCB", spec="65×30 mm 2층 PCB 5장 (배송 포함)", o=1, os=0, c=1,
@@ -162,10 +162,10 @@ ITEMS = [
          price=100, cur="KRW", src="추정", shop=ALI, url=ali("JST EH 2.5mm 3pin header"), kind="검색", alt="",
          memo="허브 4 (+여분 1) + HAT 1. 보통 수십 개 묶음"),
     # ── 기구 ──────────────────────────────────────────────
-    dict(cat="기구", name="볼베어링 (대)", spec="16×22×4 mm (SMR2216ZZ)", o=11, os=2, c=11,
+    dict(cat="기구", name="볼베어링 (대)", spec="16×22×4 mm (SMR2216ZZ)", o=11, os=0, c=11,
          price=1200, cur="KRW", src="추정", shop=ALI, url=ali("16x22x4 bearing"), kind="검색",
          alt=f"네이버: {naver('16x22x4 베어링')}", memo="MJCF 실측. 10개 묶음 2개"),
-    dict(cat="기구", name="볼베어링 (소)", spec="10×15×3 mm", o=3, os=1, c=3,
+    dict(cat="기구", name="볼베어링 (소)", spec="10×15×3 mm", o=3, os=0, c=3,
          price=1000, cur="KRW", src="추정", shop=ALI, url=ali("10x15x3 bearing"), kind="검색",
          alt=f"네이버: {naver('10x15x3 베어링')}", memo="MJCF 실측"),
     dict(cat="기구", name="볼트 키트", spec="M2/M2.5/M3 볼트·너트 키트", o=1, os=0, c=1,
@@ -367,7 +367,7 @@ _apply_links(ITEMS_HOBBY)
 
 VERSIONS = [
     ("오리지널", ITEMS, "o", "os",
-     "다이나믹셀 · Pollen Microduck 하드웨어 그대로: 15축(부리 포함), ToF·카메라·오디오, U2D2, 게임패드, 예비 부품."),
+     "다이나믹셀 · Pollen Microduck 하드웨어 그대로: 15축(부리 포함), ToF·카메라·오디오, U2D2. 예비 없음 (2026-12-16)."),
     ("저렴한 버전", ITEMS, "c", None,
      "다이나믹셀 · 걷기에 필요한 것만: 14축(부리 고정), 센서·오디오·게임패드 제외, CP2102로 U2D2 대체, 예비 없음."),
     ("일반 서보 버전", ITEMS_HOBBY, "h", "hs",
@@ -560,7 +560,7 @@ def compare_sheet(ws, refs: dict) -> None:
     r += 2
 
     diffs = [
-        ("서보", "XL330 15개 + 예비 1", "XL330 14개 (부리 고정)", "MG996R 11 + MG90S 4 (+예비)"),
+        ("서보", "XL330 15개 (예비 없음)", "XL330 14개 (부리 고정)", "MG996R 11 + MG90S 4 (+예비)"),
         ("크기·무게", "25 cm, 약 0.74 kg", "25 cm, 약 0.74 kg", "약 37 cm, 1.4–1.7 kg (추정)"),
         ("위치 피드백", "서보 내장", "서보 내장", "가변저항 배선 개조 + ADS1115"),
         ("제어기", "Radxa Zero 3W + UART 버스", "Radxa Zero 3W + UART 버스", "Pi Zero 2W + PCA9685 (I²C)"),
