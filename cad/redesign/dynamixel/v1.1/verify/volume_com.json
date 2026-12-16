@@ -1,0 +1,188 @@
+{
+ "parts": {
+  "ankle_left": {
+   "v10": 7884.7,
+   "v11": 7875.4,
+   "dv_pct": -0.12,
+   "dcom_mm": 0.015,
+   "watertight": true
+  },
+  "ankle_right": {
+   "v10": 7884.7,
+   "v11": 7874.8,
+   "dv_pct": -0.12,
+   "dcom_mm": 0.016,
+   "watertight": true
+  },
+  "banana_pcb_locker": {
+   "v10": 459.6,
+   "v11": 450.2,
+   "dv_pct": -2.06,
+   "dcom_mm": 0.021,
+   "watertight": true
+  },
+  "bottom_head_shell": {
+   "v10": 23759.7,
+   "v11": 23781.5,
+   "dv_pct": 0.09,
+   "dcom_mm": NaN,
+   "watertight": false
+  },
+  "face_part": {
+   "v10": 5828.0,
+   "v11": 5800.6,
+   "dv_pct": -0.47,
+   "dcom_mm": 0.013,
+   "watertight": true
+  },
+  "foot_left": {
+   "v10": 12136.4,
+   "v11": 12277.5,
+   "dv_pct": 1.16,
+   "dcom_mm": 0.045,
+   "watertight": true
+  },
+  "foot_right": {
+   "v10": 12136.4,
+   "v11": 12276.6,
+   "dv_pct": 1.15,
+   "dcom_mm": 0.046,
+   "watertight": true
+  },
+  "hip_l": {
+   "v10": 4534.8,
+   "v11": 4505.9,
+   "dv_pct": -0.64,
+   "dcom_mm": 0.038,
+   "watertight": true
+  },
+  "jaw": {
+   "v10": 9395.3,
+   "v11": 9387.4,
+   "dv_pct": -0.08,
+   "dcom_mm": 0.025,
+   "watertight": true
+  },
+  "jaw_soft": {
+   "v10": 18620.6,
+   "v11": 18523.4,
+   "dv_pct": -0.52,
+   "dcom_mm": 0.038,
+   "watertight": true
+  },
+  "left_shell": {
+   "v10": 11397.3,
+   "v11": 11330.1,
+   "dv_pct": -0.59,
+   "dcom_mm": 0.019,
+   "watertight": true
+  },
+  "leg": {
+   "v10": 3410.5,
+   "v11": 3391.8,
+   "dv_pct": -0.55,
+   "dcom_mm": 0.024,
+   "watertight": true
+  },
+  "m12_lens_holder": {
+   "v10": 1098.3,
+   "v11": 1098.1,
+   "dv_pct": -0.01,
+   "dcom_mm": 0.0,
+   "watertight": true
+  },
+  "motor_support": {
+   "v10": 7516.3,
+   "v11": 7513.1,
+   "dv_pct": -0.04,
+   "dcom_mm": 0.011,
+   "watertight": true
+  },
+  "neck_pitch": {
+   "v10": 4091.7,
+   "v11": 4066.9,
+   "dv_pct": -0.61,
+   "dcom_mm": 0.035,
+   "watertight": true
+  },
+  "noenoeil": {
+   "v10": 4260.2,
+   "v11": 4259.0,
+   "dv_pct": -0.03,
+   "dcom_mm": 0.0,
+   "watertight": true
+  },
+  "power_support": {
+   "v10": 10493.5,
+   "v11": 10493.3,
+   "dv_pct": -0.0,
+   "dcom_mm": 0.0,
+   "watertight": true
+  },
+  "right_shell": {
+   "v10": 11251.5,
+   "v11": 11173.4,
+   "dv_pct": -0.69,
+   "dcom_mm": 0.022,
+   "watertight": true
+  },
+  "soft_mouth_top": {
+   "v10": 2711.1,
+   "v11": 2711.1,
+   "dv_pct": 0.0,
+   "dcom_mm": 0.0,
+   "watertight": true
+  },
+  "sole_left": {
+   "v10": 6249.6,
+   "v11": 6012.4,
+   "dv_pct": -3.8,
+   "dcom_mm": 0.261,
+   "watertight": true
+  },
+  "sole_right": {
+   "v10": 6249.6,
+   "v11": 6012.4,
+   "dv_pct": -3.8,
+   "dcom_mm": 0.261,
+   "watertight": true
+  },
+  "top_head_shell": {
+   "v10": 29446.4,
+   "v11": 29446.4,
+   "dv_pct": 0.0,
+   "dcom_mm": 0.0,
+   "watertight": true
+  },
+  "upper_leg_left": {
+   "v10": 4150.2,
+   "v11": 4149.5,
+   "dv_pct": -0.02,
+   "dcom_mm": 0.003,
+   "watertight": true
+  },
+  "upper_leg_right": {
+   "v10": 4150.2,
+   "v11": 4149.5,
+   "dv_pct": -0.02,
+   "dcom_mm": 0.003,
+   "watertight": true
+  },
+  "yaw2roll": {
+   "v10": 2815.6,
+   "v11": 2800.6,
+   "dv_pct": -0.53,
+   "dcom_mm": NaN,
+   "watertight": false
+  },
+  "yaw_roll_motion": {
+   "v10": 4557.1,
+   "v11": 4540.2,
+   "dv_pct": -0.37,
+   "dcom_mm": 0.028,
+   "watertight": true
+  }
+ },
+ "total_v10": 216489.4,
+ "total_v11": 215900.9
+}

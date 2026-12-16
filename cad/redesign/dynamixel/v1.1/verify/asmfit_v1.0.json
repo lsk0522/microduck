@@ -1,0 +1,418 @@
+[
+ {
+  "a": "soft_mouth_top@jaw_soft",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 8.59,
+  "real": 8.59,
+  "orig": 0.0
+ },
+ {
+  "a": "foot_left@ankle_left",
+  "b": "ankle_left@ankle_left",
+  "same_body": true,
+  "new": 2.45,
+  "real": 2.45,
+  "orig": 0.03
+ },
+ {
+  "a": "ankle_right@ankle_right",
+  "b": "foot_right@ankle_right",
+  "same_body": true,
+  "new": 2.45,
+  "real": 2.45,
+  "orig": 0.03
+ },
+ {
+  "a": "yaw_roll_motion@yaw_roll_motion",
+  "b": "seeed_bearing__configuration__22x16x4@yaw_roll_motion",
+  "same_body": true,
+  "new": 0.03,
+  "real": 0.62,
+  "orig": 0.0
+ },
+ {
+  "a": "power_support@trunk_base",
+  "b": "left_shell@trunk_base",
+  "same_body": true,
+  "new": 0.38,
+  "real": 0.38,
+  "orig": 0.03
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@trunk_base",
+  "b": "yaw2roll@yaw2roll",
+  "same_body": false,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@trunk_base",
+  "b": "yaw2roll@bearing_roll",
+  "same_body": false,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@yaw2roll",
+  "b": "hip_l@hip_l",
+  "same_body": false,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@hip_l",
+  "b": "hip_l@hip_l",
+  "same_body": true,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@bearing_roll",
+  "b": "hip_l@hip_l_2",
+  "same_body": false,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "hip_l@hip_l_2",
+  "b": "seeed_bearing__configuration__22x16x4@hip_l_2",
+  "same_body": true,
+  "new": 0.02,
+  "real": 0.34,
+  "orig": 0.0
+ },
+ {
+  "a": "neck_pitch@neck_pitch",
+  "b": "seeed_bearing__configuration__22x16x4@neck_pitch",
+  "same_body": true,
+  "new": 0.02,
+  "real": 0.33,
+  "orig": 0.0
+ },
+ {
+  "a": "lens@jaw_soft",
+  "b": "noenoeil@jaw_soft",
+  "same_body": true,
+  "new": 420.88,
+  "real": 362.11,
+  "orig": 361.79
+ },
+ {
+  "a": "yaw_roll_motion@yaw_roll_motion",
+  "b": "seeed_bearing__configuration__22x16x4@yaw_roll_motion",
+  "same_body": true,
+  "new": 0.01,
+  "real": 0.29,
+  "orig": 0.0
+ },
+ {
+  "a": "right_shell@trunk_base",
+  "b": "left_shell@trunk_base",
+  "same_body": true,
+  "new": 0.27,
+  "real": 0.27,
+  "orig": 0.0
+ },
+ {
+  "a": "leg@leg",
+  "b": "seeed_bearing__configuration_default@ankle_left",
+  "same_body": false,
+  "new": 0.01,
+  "real": 0.16,
+  "orig": 0.0
+ },
+ {
+  "a": "leg@leg_2",
+  "b": "seeed_bearing__configuration_default@ankle_right",
+  "same_body": false,
+  "new": 0.01,
+  "real": 0.16,
+  "orig": 0.0
+ },
+ {
+  "a": "xl330@jaw_soft",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 38.96,
+  "real": 37.18,
+  "orig": 37.07
+ },
+ {
+  "a": "banana_pcb_locker@trunk_base",
+  "b": "power_support@trunk_base",
+  "same_body": true,
+  "new": 14.69,
+  "real": 14.69,
+  "orig": 14.61
+ },
+ {
+  "a": "upper_leg_left@upper_leg_left",
+  "b": "xl330@upper_leg_left",
+  "same_body": true,
+  "new": 89.81,
+  "real": 89.81,
+  "orig": 89.73
+ },
+ {
+  "a": "upper_leg_left@upper_leg_left",
+  "b": "xl330@upper_leg_left",
+  "same_body": true,
+  "new": 89.81,
+  "real": 89.81,
+  "orig": 89.73
+ },
+ {
+  "a": "xl330@upper_leg_right",
+  "b": "upper_leg_right@upper_leg_right",
+  "same_body": true,
+  "new": 89.81,
+  "real": 89.81,
+  "orig": 89.73
+ },
+ {
+  "a": "upper_leg_right@upper_leg_right",
+  "b": "xl330@upper_leg_right",
+  "same_body": true,
+  "new": 89.81,
+  "real": 89.81,
+  "orig": 89.73
+ },
+ {
+  "a": "lens@jaw_soft",
+  "b": "m12_lens_holder@jaw_soft",
+  "same_body": true,
+  "new": 75.76,
+  "real": 0.02,
+  "orig": 0.0
+ },
+ {
+  "a": "xl330@jaw_soft",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 22.97,
+  "real": 28.23,
+  "orig": 28.22
+ },
+ {
+  "a": "yaw2roll@yaw2roll",
+  "b": "xl330@yaw2roll",
+  "same_body": true,
+  "new": 408.25,
+  "real": 407.92,
+  "orig": 407.91
+ },
+ {
+  "a": "yaw2roll@bearing_roll",
+  "b": "xl330@bearing_roll",
+  "same_body": true,
+  "new": 408.25,
+  "real": 407.92,
+  "orig": 407.91
+ },
+ {
+  "a": "yaw_roll_motion@yaw_roll_motion",
+  "b": "xl330@yaw_roll_motion",
+  "same_body": true,
+  "new": 382.39,
+  "real": 382.03,
+  "orig": 382.03
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@yaw_roll_motion",
+  "b": "speaker@jaw_soft",
+  "same_body": false,
+  "new": 6.63,
+  "real": 6.17,
+  "orig": 6.17
+ },
+ {
+  "a": "lens@jaw_soft",
+  "b": "face_part@jaw_soft",
+  "same_body": true,
+  "new": 78.1,
+  "real": 0.0,
+  "orig": 0.0
+ },
+ {
+  "a": "face_part@jaw_soft",
+  "b": "pcb__raspberry_pi_zero_2_w@jaw_soft",
+  "same_body": true,
+  "new": 0.54,
+  "real": 0.11,
+  "orig": 0.11
+ },
+ {
+  "a": "top_head_shell@jaw_soft",
+  "b": "elec_rpi_robot_hat_pcb@jaw_soft",
+  "same_body": true,
+  "new": 4.07,
+  "real": 0.14,
+  "orig": 0.14
+ },
+ {
+  "a": "top_head_shell@jaw_soft",
+  "b": "pcb__raspberry_pi_zero_2_w@jaw_soft",
+  "same_body": true,
+  "new": 2.64,
+  "real": 0.0,
+  "orig": 0.0
+ },
+ {
+  "a": "seeed_bearing__configuration_default@jaw_soft",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 0.19,
+  "real": 0.0,
+  "orig": 0.0
+ },
+ {
+  "a": "m12_lens_holder@jaw_soft",
+  "b": "pcb__raspberry_pi_zero_2_w@jaw_soft",
+  "same_body": true,
+  "new": 86.92,
+  "real": 86.92,
+  "orig": 86.92
+ },
+ {
+  "a": "right_shell@trunk_base",
+  "b": "xl330@trunk_base",
+  "same_body": true,
+  "new": 4.67,
+  "real": 4.64,
+  "orig": 4.65
+ },
+ {
+  "a": "xl330@trunk_base",
+  "b": "left_shell@trunk_base",
+  "same_body": true,
+  "new": 9.46,
+  "real": 9.42,
+  "orig": 9.47
+ },
+ {
+  "a": "power_support@trunk_base",
+  "b": "np_f970@trunk_base",
+  "same_body": true,
+  "new": 71.54,
+  "real": 18.21,
+  "orig": 18.26
+ },
+ {
+  "a": "motor_support@jaw_soft",
+  "b": "speaker@jaw_soft",
+  "same_body": true,
+  "new": 412.15,
+  "real": 412.15,
+  "orig": 412.25
+ },
+ {
+  "a": "top_head_shell@jaw_soft",
+  "b": "xl330@jaw_soft",
+  "same_body": true,
+  "new": 24.74,
+  "real": 24.72,
+  "orig": 24.83
+ },
+ {
+  "a": "motor_support@jaw_soft",
+  "b": "seeed_bearing__configuration_default@jaw_soft",
+  "same_body": true,
+  "new": 5.83,
+  "real": 5.67,
+  "orig": 5.8
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@yaw_roll_motion",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": false,
+  "new": 6.42,
+  "real": 5.1,
+  "orig": 5.27
+ },
+ {
+  "a": "seeed_bearing__configuration__22x16x4@yaw_roll_motion",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": false,
+  "new": 6.26,
+  "real": 5.1,
+  "orig": 5.27
+ },
+ {
+  "a": "xl330@jaw_soft",
+  "b": "top_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 0.0,
+  "real": 0.0,
+  "orig": 0.2
+ },
+ {
+  "a": "sole_left@ankle_left",
+  "b": "foot_left@ankle_left",
+  "same_body": true,
+  "new": 0.13,
+  "real": 0.13,
+  "orig": 0.75
+ },
+ {
+  "a": "sole_right@ankle_right",
+  "b": "foot_right@ankle_right",
+  "same_body": true,
+  "new": 0.13,
+  "real": 0.13,
+  "orig": 0.79
+ },
+ {
+  "a": "jaw_soft@jaw_soft",
+  "b": "jaw@jaw_soft",
+  "same_body": true,
+  "new": 0.16,
+  "real": 0.16,
+  "orig": 1.06
+ },
+ {
+  "a": "np_f970@trunk_base",
+  "b": "left_shell@trunk_base",
+  "same_body": true,
+  "new": 1.98,
+  "real": 1.94,
+  "orig": 2.87
+ },
+ {
+  "a": "leg@leg",
+  "b": "xl330@leg",
+  "same_body": true,
+  "new": 368.1,
+  "real": 367.94,
+  "orig": 370.73
+ },
+ {
+  "a": "xl330@leg_2",
+  "b": "leg@leg_2",
+  "same_body": true,
+  "new": 368.1,
+  "real": 367.94,
+  "orig": 370.73
+ },
+ {
+  "a": "seeed_bearing__configuration_default@jaw_soft",
+  "b": "jaw@jaw_soft",
+  "same_body": true,
+  "new": 5.97,
+  "real": 5.6,
+  "orig": 12.12
+ },
+ {
+  "a": "top_head_shell@jaw_soft",
+  "b": "bottom_head_shell@jaw_soft",
+  "same_body": true,
+  "new": 40.48,
+  "real": 40.48,
+  "orig": 67.89
+ }
+]

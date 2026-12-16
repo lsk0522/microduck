@@ -1,0 +1,368 @@
+{
+ "ankle_left": {
+  "teardrop": 6,
+  "teardrop_skip": 5,
+  "teardrop_d": [
+   4.4,
+   2.2,
+   2.2,
+   2.2,
+   2.2,
+   2.2
+  ],
+  "bed_chamfer": 4,
+  "custom": [],
+  "bed_chamfer_fail": 6,
+  "volume_v10": 7885.3,
+  "volume": 7877.7,
+  "valid": true
+ },
+ "ankle_right": {
+  "teardrop": 6,
+  "teardrop_skip": 5,
+  "teardrop_d": [
+   4.4,
+   2.2,
+   2.2,
+   2.2,
+   2.2,
+   2.2
+  ],
+  "bed_chamfer": 4,
+  "custom": [],
+  "bed_chamfer_fail": 6,
+  "volume_v10": 7885.3,
+  "volume": 7877.1,
+  "valid": true
+ },
+ "banana_pcb_locker": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 1,
+  "custom": [],
+  "bed_chamfer_fail": 17,
+  "volume_v10": 459.6,
+  "volume": 450.2,
+  "valid": true
+ },
+ "bottom_head_shell": {
+  "teardrop": 1,
+  "teardrop_skip": 1,
+  "teardrop_d": [
+   5.8
+  ],
+  "bed_chamfer": 0,
+  "custom": [],
+  "volume_v10": 23733.7,
+  "volume": 23733.7,
+  "valid": true
+ },
+ "face_part": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 19,
+  "custom": [],
+  "volume_v10": 5850.3,
+  "volume": 5816.9,
+  "valid": true
+ },
+ "foot_left": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 6,
+  "custom": [
+   "플랜지 아래 45° 채움 C1.3 (z -18.34)"
+  ],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 12133.5,
+  "volume": 12274.6,
+  "valid": true
+ },
+ "foot_right": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 6,
+  "custom": [
+   "플랜지 아래 45° 채움 C1.3 (z -18.34)"
+  ],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 12133.2,
+  "volume": 12273.9,
+  "valid": true
+ },
+ "hip_l": {
+  "teardrop": 11,
+  "teardrop_skip": 6,
+  "teardrop_d": [
+   2.4,
+   2.4,
+   2.4,
+   4.84,
+   4.84,
+   4.84,
+   2.4,
+   2.4,
+   2.4,
+   4.84,
+   4.84
+  ],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 4534.7,
+  "volume": 4506.5,
+  "valid": true
+ },
+ "jaw": {
+  "teardrop": 0,
+  "teardrop_skip": 6,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 1,
+  "volume_v10": 9385.1,
+  "volume": 9385.1,
+  "valid": true
+ },
+ "jaw_soft": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 1,
+  "custom": [],
+  "volume_v10": 18544.4,
+  "volume": 18532.4,
+  "valid": true
+ },
+ "left_shell": {
+  "teardrop": 1,
+  "teardrop_skip": 0,
+  "teardrop_d": [
+   2.2
+  ],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 11342.9,
+  "volume": 11342.3,
+  "valid": true
+ },
+ "leg": {
+  "teardrop": 13,
+  "teardrop_skip": 3,
+  "teardrop_d": [
+   4.84,
+   2.4,
+   3.0,
+   3.0,
+   4.4,
+   4.4,
+   2.2,
+   2.2,
+   2.2,
+   2.2,
+   6.0,
+   5.5,
+   4.0
+  ],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 1,
+  "volume_v10": 3410.6,
+  "volume": 3392.6,
+  "valid": true
+ },
+ "m12_lens_holder": {
+  "teardrop": 0,
+  "teardrop_skip": 2,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 1,
+  "volume_v10": 1097.7,
+  "volume": 1097.7,
+  "valid": true
+ },
+ "motor_support": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 1,
+  "custom": [],
+  "bed_chamfer_fail": 1,
+  "volume_v10": 7515.4,
+  "volume": 7512.4,
+  "valid": true
+ },
+ "neck_pitch": {
+  "teardrop": 15,
+  "teardrop_skip": 4,
+  "teardrop_d": [
+   4.4,
+   4.4,
+   2.2,
+   2.2,
+   2.2,
+   2.2,
+   2.2,
+   6.0,
+   2.2,
+   2.2,
+   2.2,
+   6.0,
+   2.2,
+   2.2,
+   2.2
+  ],
+  "bed_chamfer": 2,
+  "custom": [],
+  "bed_chamfer_fail": 6,
+  "volume_v10": 4093.9,
+  "volume": 4068.4,
+  "valid": true
+ },
+ "noenoeil": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 4260.7,
+  "volume": 4260.7,
+  "valid": true
+ },
+ "power_support": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 10494.8,
+  "volume": 10494.8,
+  "valid": true
+ },
+ "right_shell": {
+  "teardrop": 1,
+  "teardrop_skip": 0,
+  "teardrop_d": [
+   2.2
+  ],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 11202.1,
+  "volume": 11201.6,
+  "valid": true
+ },
+ "soft_mouth_top": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 2711.3,
+  "volume": 2711.3,
+  "valid": true
+ },
+ "sole_left": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [
+   "발 옆벽 틈 0.15 (z -22.0~), 위 테두리 안쪽 45° 깎기 C1.3"
+  ],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 6234.8,
+  "volume": 6000.8,
+  "valid": true
+ },
+ "sole_right": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [
+   "발 옆벽 틈 0.15 (z -22.0~), 위 테두리 안쪽 45° 깎기 C1.3"
+  ],
+  "bed_chamfer_fail": 0,
+  "volume_v10": 6234.8,
+  "volume": 6000.9,
+  "valid": true
+ },
+ "top_head_shell": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "volume_v10": 28611.7,
+  "volume": 28611.7,
+  "valid": true
+ },
+ "upper_leg_left": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 4151.0,
+  "volume": 4151.0,
+  "valid": true
+ },
+ "upper_leg_right": {
+  "teardrop": 0,
+  "teardrop_skip": 0,
+  "teardrop_d": [],
+  "bed_chamfer": 0,
+  "custom": [],
+  "bed_chamfer_fail": 2,
+  "volume_v10": 4151.0,
+  "volume": 4151.0,
+  "valid": true
+ },
+ "yaw2roll": {
+  "teardrop": 7,
+  "teardrop_skip": 1,
+  "teardrop_d": [
+   4.4,
+   4.4,
+   4.4,
+   4.4,
+   2.2,
+   2.2,
+   2.2
+  ],
+  "bed_chamfer": 3,
+  "custom": [],
+  "bed_chamfer_fail": 7,
+  "volume_v10": 2815.7,
+  "volume": 2800.9,
+  "valid": true
+ },
+ "yaw_roll_motion": {
+  "teardrop": 5,
+  "teardrop_skip": 4,
+  "teardrop_d": [
+   2.2,
+   2.2,
+   2.2,
+   4.4,
+   4.4
+  ],
+  "bed_chamfer": 14,
+  "custom": [],
+  "bed_chamfer_fail": 4,
+  "volume_v10": 4556.8,
+  "volume": 4540.6,
+  "valid": true
+ }
+}
