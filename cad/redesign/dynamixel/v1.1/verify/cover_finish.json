@@ -1,0 +1,198 @@
+{
+ "right_shell": {
+  "v10": {
+   "normal": [
+    -1.0,
+    -0.0,
+    -0.03
+   ],
+   "ext_support": 63.6,
+   "ext_overhang": 764.0,
+   "support": 195.3,
+   "islands": 0,
+   "bed": 1086,
+   "h": 32.0
+  },
+  "v11": {
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "ext_support": 3.3,
+   "ext_overhang": 2.8,
+   "support": 1286.0,
+   "islands": 2,
+   "bed": 48,
+   "h": 31.8
+  }
+ },
+ "left_shell": {
+  "v10": {
+   "normal": [
+    1.0,
+    0.0,
+    -0.03
+   ],
+   "ext_support": 64.6,
+   "ext_overhang": 717.4,
+   "support": 195.5,
+   "islands": 0,
+   "bed": 1086,
+   "h": 33.9
+  },
+  "v11": {
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "ext_support": 8.0,
+   "ext_overhang": 1.9,
+   "support": 1303.5,
+   "islands": 2,
+   "bed": 40,
+   "h": 33.7
+  }
+ },
+ "top_head_shell": {
+  "v10": {
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "ext_support": 21.3,
+   "ext_overhang": 221.4,
+   "support": 357.2,
+   "islands": 1,
+   "bed": 66,
+   "h": 122.3
+  },
+  "v11": {
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ext_support": 17.2,
+   "ext_overhang": 227.1,
+   "support": 772.1,
+   "islands": 3,
+   "bed": 104,
+   "h": 46.3
+  }
+ },
+ "bottom_head_shell": {
+  "v10": {
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 371.8,
+   "support": 1185.7,
+   "islands": 0,
+   "bed": 92,
+   "h": 116.7
+  },
+  "v11": {
+   "normal": [
+    0.0,
+    -0.992,
+    -0.13
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 366.9,
+   "support": 413.9,
+   "islands": 0,
+   "bed": 339,
+   "h": 115.7
+  }
+ },
+ "face_part": {
+  "v10": {
+   "normal": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 0.0,
+   "support": 0.0,
+   "islands": 0,
+   "bed": 3073,
+   "h": 12.5
+  },
+  "v11": {
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 0.0,
+   "support": 0.0,
+   "islands": 0,
+   "bed": 2971,
+   "h": 12.5
+  }
+ },
+ "upper_leg_left": {
+  "v10": {
+   "normal": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 257.3,
+   "support": 2.5,
+   "islands": 0,
+   "bed": 1497,
+   "h": 28.0
+  },
+  "v11": {
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 257.3,
+   "support": 2.5,
+   "islands": 0,
+   "bed": 1498,
+   "h": 28.0
+  }
+ },
+ "jaw": {
+  "v10": {
+   "normal": [
+    0.0,
+    -0.991,
+    -0.13
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 276.1,
+   "support": 6.6,
+   "islands": 0,
+   "bed": 481,
+   "h": 69.7
+  },
+  "v11": {
+   "normal": [
+    0.0,
+    -0.992,
+    -0.13
+   ],
+   "ext_support": 0.0,
+   "ext_overhang": 276.1,
+   "support": 6.5,
+   "islands": 0,
+   "bed": 477,
+   "h": 69.7
+  }
+ }
+}

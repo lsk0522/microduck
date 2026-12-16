@@ -19,7 +19,7 @@
   },
   "np_f970@trunk_base | bottom_head_shell@jaw_soft": {
    "config": "walk10",
-   "new": 756.9,
+   "new": 755.4,
    "orig": 718.5
   },
   "right_shell@trunk_base | xl330@jaw_soft": {
@@ -44,13 +44,28 @@
   },
   "xl330@leg_2 | foot_right@ankle_right": {
    "config": "right_ankle=-90",
-   "new": 206.9,
+   "new": 215.5,
    "orig": 201.3
   },
   "xl330@leg | foot_left@ankle_left": {
    "config": "left_ankle=90",
-   "new": 206.9,
+   "new": 215.5,
    "orig": 201.4
+  },
+  "leg@leg | foot_left@ankle_left": {
+   "config": "left_ankle=-90",
+   "new": 76.9,
+   "orig": 72.9
+  },
+  "leg@leg_2 | foot_right@ankle_right": {
+   "config": "right_ankle=90",
+   "new": 76.9,
+   "orig": 72.9
+  },
+  "right_shell@trunk_base | upper_leg_right@upper_leg_right": {
+   "config": "walk16",
+   "new": 49.2,
+   "orig": 45.4
   },
   "xl330@upper_leg_left | foot_left@ankle_left": {
    "config": "walk3",
@@ -67,20 +82,20 @@
    "new": 122.9,
    "orig": 121.7
   },
-  "leg@leg | foot_left@ankle_left": {
-   "config": "left_ankle=-90",
-   "new": 73.9,
-   "orig": 72.9
-  },
   "seeed_bearing__configuration__22x16x4@yaw_roll_motion | bottom_head_shell@jaw_soft": {
-   "config": "zero",
-   "new": 6.2,
+   "config": "walk19",
+   "new": 6.0,
    "orig": 5.3
   },
-  "leg@leg_2 | foot_right@ankle_right": {
-   "config": "right_ankle=90",
-   "new": 73.4,
-   "orig": 72.9
+  "left_shell@trunk_base | bottom_head_shell@jaw_soft": {
+   "config": "walk0",
+   "new": 4.3,
+   "orig": 3.8
+  },
+  "power_support@trunk_base | bottom_head_shell@jaw_soft": {
+   "config": "walk10",
+   "new": 181.3,
+   "orig": 180.9
   },
   "seeed_bearing__configuration__22x16x4@neck_pitch | xl330@jaw_soft": {
    "config": "head_roll=25",
@@ -91,6 +106,16 @@
    "config": "walk19",
    "new": 6.6,
    "orig": 6.2
+  },
+  "leg@leg | ankle_left@ankle_left": {
+   "config": "left_ankle=-90",
+   "new": 62.5,
+   "orig": 62.1
+  },
+  "leg@leg_2 | ankle_right@ankle_right": {
+   "config": "right_ankle=90",
+   "new": 62.5,
+   "orig": 62.1
   },
   "right_shell@trunk_base | seeed_bearing__configuration__22x16x4@upper_leg_right": {
    "config": "walk16",
@@ -106,11 +131,6 @@
    "config": "right_hip_yaw=25",
    "new": 1.5,
    "orig": 1.2
-  },
-  "left_shell@trunk_base | bottom_head_shell@jaw_soft": {
-   "config": "walk0",
-   "new": 4.0,
-   "orig": 3.8
   },
   "xl330@yaw_roll_motion | xl330@jaw_soft": {
    "config": "head_roll=-25",
@@ -132,30 +152,20 @@
    "new": 1.1,
    "orig": 1.0
   },
+  "right_shell@trunk_base | bottom_head_shell@jaw_soft": {
+   "config": "head_pitch=-68",
+   "new": 6.6,
+   "orig": 6.5
+  },
   "np_f970@trunk_base | leg@leg": {
    "config": "walk7",
    "new": 1.0,
    "orig": 1.0
   },
-  "leg@leg | ankle_left@ankle_left": {
-   "config": "left_ankle=90",
-   "new": 19.4,
-   "orig": 19.4
-  },
-  "right_shell@trunk_base | bottom_head_shell@jaw_soft": {
-   "config": "head_pitch=-68",
-   "new": 6.5,
-   "orig": 6.5
-  },
   "power_support@trunk_base | speaker@jaw_soft": {
    "config": "head_pitch=-90",
    "new": 21.6,
    "orig": 21.6
-  },
-  "leg@leg_2 | ankle_right@ankle_right": {
-   "config": "right_ankle=-90",
-   "new": 19.4,
-   "orig": 19.4
   },
   "neck_pitch@neck_pitch | bottom_head_shell@jaw_soft": {
    "config": "walk18",
@@ -172,20 +182,10 @@
    "new": 110.5,
    "orig": 110.8
   },
-  "right_shell@trunk_base | upper_leg_right@upper_leg_right": {
-   "config": "walk16",
-   "new": 45.1,
-   "orig": 45.4
-  },
   "right_shell@trunk_base | xl330@upper_leg_right": {
    "config": "walk16",
    "new": 14.6,
    "orig": 14.9
-  },
-  "power_support@trunk_base | bottom_head_shell@jaw_soft": {
-   "config": "walk10",
-   "new": 180.6,
-   "orig": 180.9
   },
   "right_shell@trunk_base | leg@leg_2": {
    "config": "walk16",
@@ -219,7 +219,7 @@
   },
   "banana_pcb_locker@trunk_base | bottom_head_shell@jaw_soft": {
    "config": "walk10",
-   "new": 88.1,
+   "new": 88.0,
    "orig": 90.3
   },
   "xl330@upper_leg_right | foot_right@ankle_right": {

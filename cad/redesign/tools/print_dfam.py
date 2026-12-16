@@ -176,15 +176,35 @@ def bed_chamfer(solid, R, log):
 
 
 def export(solid, R, part, out_dir):
+    """STEP + 닫힌 STL (부품 좌표) + 출력 방향 STL. 메시가 열리면 허용오차를 바꿔 보고, 그래도 안 되면 작은 수리(편차 0.05 mm 이하)만 씀."""
+    import trimesh
+    from OCP.BRepTools import BRepTools
     pd = out_dir / "parts" / part; pd.mkdir(parents=True, exist_ok=True)
     cq.exporters.export(solid, str(pd / f"{part}.step"))
-    cq.exporters.export(solid, str(pd / f"{part}.stl"), tolerance=0.01, angularTolerance=0.1)
-    import trimesh
-    m = trimesh.load(pd / f"{part}.stl", force="mesh")
-    m.merge_vertices(digits_vertex=5)                      # 면 이음새 중복 꼭짓점 합침 → 닫힌 메시
-    m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
+    best = None
+    for tol, ang in [(0.01, 0.1), (0.005, 0.05), (0.02, 0.2), (0.003, 0.05)]:
+        BRepTools.Clean_s(solid.wrapped)                   # 남은 메시 지움 → 면 이음새가 맞는 새 메시
+        cq.exporters.export(solid, str(pd / f"{part}.stl"), tolerance=tol, angularTolerance=ang)
+        m = trimesh.load(pd / f"{part}.stl", force="mesh")
+        m.merge_vertices(digits_vertex=5); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
+        _, c = np.unique(m.edges_sorted, axis=0, return_counts=True); bad = int((c != 2).sum())
+        if best is None or bad < best[0]:
+            best = (bad, m)
+        if bad == 0:
+            break
+    m = best[1]
+    if best[0]:
+        try:
+            import pymeshfix
+            f = pymeshfix.MeshFix(np.asarray(m.vertices), np.asarray(m.faces)); f.repair()
+            m2 = trimesh.Trimesh(f.points, f.faces)
+            pts = trimesh.sample.sample_surface(m, 30000, seed=1)[0]
+            if m2.is_watertight and np.abs(trimesh.proximity.signed_distance(m2, pts)).max() < 0.05:
+                m = m2
+        except ImportError:
+            pass
     m.export(pd / f"{part}.stl")
-    T = np.eye(4); T[:3, :3] = np.asarray(R, float); m.apply_transform(T)
+    T = np.eye(4); T[:3, :3] = np.asarray(R, float); m = m.copy(); m.apply_transform(T)
     m.apply_translation([-m.bounds[0][0], -m.bounds[0][1], -m.bounds[0][2]])
     (out_dir / "print").mkdir(exist_ok=True)
     m.export(out_dir / "print" / f"{part}.stl")

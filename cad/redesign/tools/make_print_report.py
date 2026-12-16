@@ -12,12 +12,12 @@ a, b, dl, orient, vol = J("print_check_v1.0.json"), J("print_check_v1.1.json"), 
 
 # 부품별 출력 안내 (재질 · 서포트 · 브림). 재질: A=ABS 권장, P=PETG 권장, A/P=둘 다 무난
 NOTE = {
-    "right_shell": ("A/P", "목 서보 혼 고정 탭(4-M2) 아래만", "ABS 5 mm"),
-    "left_shell": ("A/P", "목 서보 혼 고정 탭(4-M2) 아래만", "ABS 5 mm"),
+    "right_shell": ("A/P", "안쪽만 (트리, 겉면 서포트 차단)", "5 mm"),
+    "left_shell": ("A/P", "안쪽만 (트리, 겉면 서포트 차단)", "5 mm"),
     "power_support": ("A", "필요 (트리, 빌드판+부품)", "5 mm"),
     "motor_support": ("A", "빌드판에서만 (작음)", "5 mm"),
-    "top_head_shell": ("A/P", "빌드판에서만 (바닥 곡면 가장자리, 트리)", "ABS 5 mm"),
-    "bottom_head_shell": ("A/P", "빌드판에서만 (트리)", "5 mm"),
+    "top_head_shell": ("A/P", "안쪽만 (트리, 겉면 서포트 차단)", "5 mm"),
+    "bottom_head_shell": ("A/P", "안쪽만 (트리)", "5 mm"),
     "foot_left": ("A/P", "없음 (안쪽 갈비뼈 홈 1 mm 브리지)", "-"), "foot_right": ("A/P", "없음 (안쪽 갈비뼈 홈 1 mm 브리지)", "-"),
     "sole_left": ("TPU", "없음", "-"), "sole_right": ("TPU", "없음", "-"),
     "jaw_soft": ("A/P", "없음", "ABS 3 mm"), "jaw": ("A/P", "없음", "-"),
@@ -26,7 +26,7 @@ NOTE = {
     "hip_l": ("A", "없음", "3 mm"), "yaw2roll": ("A", "없음", "-"), "yaw_roll_motion": ("A", "없음", "-"),
     "neck_pitch": ("A", "없음", "-"), "upper_leg_left": ("A", "없음", "-"), "upper_leg_right": ("A", "없음", "-"),
     "m12_lens_holder": ("A", "없음", "3 mm"), "noenoeil": ("A/P", "없음", "-"), "banana_pcb_locker": ("A/P", "없음", "-"),
-    "face_part": ("P", "없음", "-"), "soft_mouth_top": ("P", "없음", "-"),
+    "face_part": ("P", "없음", "-"), "soft_mouth_top": ("P/TPU", "없음", "-"),
 }
 bed = lambda d: d["bed"]["area"] if isinstance(d["bed"], dict) else d["bed"]
 
@@ -52,7 +52,7 @@ L += ["", f"서포트 면적 합: v1.0 {tot0:.0f} mm² → v1.1 {tot1:.0f} mm² 
 L += ["## 2. 부피·무게중심 (v1.0 → v1.1, 부품 좌표)", "", "| 부품 | v1.0 mm³ | v1.1 mm³ | 변화 | 무게중심 이동 mm |", "|---|---:|---:|---:|---:|"]
 for k, r in vol["parts"].items():
     L.append(f"| {k} | {r['v10']:.0f} | {r['v11']:.0f} | {r['dv_pct']:+.2f} % | {'-' if r['dcom_mm'] != r['dcom_mm'] else r['dcom_mm']} |")
-L += ["", f"합계 {vol['total_v10']:.0f} → {vol['total_v11']:.0f} mm³. 모든 부품 ±5 % 안 (가장 큰 변화: sole −2.3 %, foot +1.2 % — sole 테두리 안쪽이 foot 채움으로 옮겨 간 것이라 둘의 합은 같음).", ""]
+L += ["", f"합계 {vol['total_v10']:.0f} → {vol['total_v11']:.0f} mm³.  (upper_leg +7 % 는 1.0 mm 벽 보강, 한 개 +0.3 g · 무게중심 0.45 mm; 나머지 ±2.4 % 안).", ""]
 
 def rows(x): return {(r["a"], r["b"]): r for r in x}
 A, B = rows(J("asmfit_v1.0.json")), rows(J("asmfit_v1.1.json"))
@@ -76,5 +76,23 @@ L += ["## 5. sole(TPU) ↔ foot 맞춤", "",
       "- 경질로 뽑아야 하면 `dfam_parts.SOLE_GAP = 0.15` 로 다시 만들면 옆벽 0.15 mm 틈 + 경사면 틈이 들어감.",
       "", "![foot/sole 단면](img/foot_sole_section.png)", "",
       "| v1.0 발 (빨강 = 서포트) | v1.1 발 |", "|---|---|", "| ![](img/foot_left_v1.0.png) | ![](img/foot_left_v1.1.png) |", ""]
+C = J("cover_finish.json"); TL = J("thicken_log.json"); WL = J("walls.json"); F0, F1 = J("free_range_v1.0.json")["joints"], J("free_range_v1.1.json")["joints"]
+L += ["## 6. 커버 겉면 (매끈함)", "",
+      "겉면 = 관절각 0 조립에서 바깥으로 보이는 면 (면 법선 방향 광선이 다른 부품에 안 막힘). 겉면 서포트 = 서포트가 닿는 겉면 넓이, 겉면 처짐 = 수평에서 37° 보다 눕은 아래 향 겉면 넓이 (층이 처져 거칠어짐).", "",
+      "| 커버 | v1.0 방향 | 겉면 서포트 | 겉면 처짐 | → v1.1 방향 | 겉면 서포트 | 겉면 처짐 | 안쪽 서포트 | 바닥 |", "|---|---|---:|---:|---|---:|---:|---:|---:|"]
+for k, r in C.items():
+    a0, a1 = r["v10"], r["v11"]
+    L.append(f"| {k} | {a0['normal']} | {a0['ext_support']:.0f} | {a0['ext_overhang']:.0f} | {a1['normal']} | **{a1['ext_support']:.0f}** | **{a1['ext_overhang']:.0f}** | {a1['support']:.0f} | {a1['bed']} |")
+L += ["", "몸통 셸·위 머리 셸은 열린 쪽(안쪽)을 바닥으로 → 겉면 전체가 위·옆을 봄, 서포트는 안쪽에만. 겉면에 닿는 남은 서포트(3–17 mm²)는 슬라이서에서 서포트 차단으로 막는다. 커버는 바닥 모따기 안 함(두 셸 이음선에 V 홈이 생기므로).", ""]
+L += ["## 7. 얇은 벽 보강 (`tools/print_thicken.py`)", "",
+      "두께 1.2 mm 미만 벽을 숨은 쪽 면에서 1.2 mm 까지 키움. 겉면·구멍은 안 건드림, 조립 틈 0.3 mm 이상 남는 쪽만, 다른 부품과 겹치는 판은 버림.", "",
+      "| 부품 | 보강 벽 | 못 한 벽 | 벽 <0.8 mm % (v1.0→v1.1) | 벽 <1.15 mm % |", "|---|---:|---:|---|---|"]
+for k in sorted(WL):
+    t = TL.get(k, {}); w = WL[k]
+    L.append(f"| {k} | {t.get('grown', 0)} | {t.get('skipped', 0)} | {w['v10_lt08']:.1f} → {w['v11_lt08']:.1f} | {w['v10_lt115']:.1f} → {w['v11_lt115']:.1f} |")
+L += ["", "못 한 벽: 양쪽이 겉면이거나 다른 부품에 맞닿음(예: soft_mouth_top 0.8 mm 판은 위아래가 다 맞닿음, m12 렌즈 홀더 0.9 mm 벽은 보드와 맞닿음), 구멍 벽, top_head_shell(원본 STEP 위상 문제).",
+      "이런 곳은 재질(PETG·TPU 가 ABS 보다 덜 깨짐)과 벽 줄 수로 보강 → README.", ""]
+ch = [(j, s) for j in F0 for s in ("neg", "pos") if F0[j]["new"][s]["free_deg"] != F1[j]["new"][s]["free_deg"]]
+L += ["## 8. 관절 가동 범위 (충돌 없는 범위, `verify_sim/freerange.py`)", "", f"14관절 양방향 28곳 중 v1.0 과 달라진 곳: {len(ch)}" + (" — " + ", ".join(f"{j} {s}" for j, s in ch) if ch else " (모두 같음)"), ""]
 (VF / "print_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("written", VF / "print_report.md")

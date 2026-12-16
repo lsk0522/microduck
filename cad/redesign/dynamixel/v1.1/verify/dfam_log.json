@@ -47,15 +47,24 @@
   "valid": true
  },
  "bottom_head_shell": {
-  "teardrop": 1,
-  "teardrop_skip": 1,
+  "teardrop": 10,
+  "teardrop_skip": 3,
   "teardrop_d": [
-   5.8
+   2.2,
+   2.2,
+   2.2,
+   2.8,
+   2.8,
+   2.8,
+   2.8,
+   2.68,
+   2.68,
+   2.7
   ],
   "bed_chamfer": 0,
   "custom": [],
-  "volume_v10": 23733.7,
-  "volume": 23733.7,
+  "volume_v10": 23731.9,
+  "volume": 23721.0,
   "valid": true
  },
  "face_part": {
@@ -140,15 +149,14 @@
  },
  "left_shell": {
   "teardrop": 1,
-  "teardrop_skip": 0,
+  "teardrop_skip": 6,
   "teardrop_d": [
    2.2
   ],
   "bed_chamfer": 0,
   "custom": [],
-  "bed_chamfer_fail": 0,
   "volume_v10": 11342.9,
-  "volume": 11342.3,
+  "volume": 11342.4,
   "valid": true
  },
  "leg": {
@@ -249,13 +257,12 @@
  },
  "right_shell": {
   "teardrop": 1,
-  "teardrop_skip": 0,
+  "teardrop_skip": 6,
   "teardrop_d": [
    2.2
   ],
   "bed_chamfer": 0,
   "custom": [],
-  "bed_chamfer_fail": 0,
   "volume_v10": 11202.1,
   "volume": 11201.6,
   "valid": true
@@ -267,8 +274,8 @@
   "bed_chamfer": 0,
   "custom": [],
   "bed_chamfer_fail": 0,
-  "volume_v10": 2711.3,
-  "volume": 2711.3,
+  "volume_v10": 2711.0,
+  "volume": 2711.0,
   "valid": true
  },
  "sole_left": {
