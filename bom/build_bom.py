@@ -336,6 +336,8 @@ ALI_FIRST = {
     "머리 서보·Pi 전원", "전해 커패시터", "스위치·퓨즈·커넥터",
 }
 # 알리에서 사지 않는 이유 (메모 앞에 붙임)
+# 재료비 합계에서 빼는 품목 (사용자 결정 2026-12-16): 판재 가공·출력 소재·조종기는 시트 아래 '별도'로 따로 적는다
+EXTRA = {"판재 4종 (알루미늄)", "판재 3종 (FR4 대체)", "경질 필라멘트", "연질 필라멘트", "게임패드"}
 NO_ALI = {
     "microSD": "알리 제외: 용량을 속인 가짜가 많다.",
     "배터리+충전기": "국내 권장: 알리 NP-F 배터리는 용량 과장이 흔하고 리튬 배송 제한이 있다. 알리 칸은 비교용.",
@@ -430,11 +432,11 @@ def version_sheet(wb, title: str, items: list, qk: str, sk: str | None, desc: st
     r0 = 5
     header(ws, r0)
     r = r0
-    for it in items:
+    main = [it for it in items if it[qk] and it["name"] not in EXTRA]
+    extra = [it for it in items if it[qk] and it["name"] in EXTRA]
+
+    def put(it, r):
         q = it[qk]
-        if q == 0:
-            continue
-        r += 1
         spare = it[sk] if sk else 0
         vals = [it["cat"], it["name"], it["spec"], q, spare, None, it["price"], it["cur"], None,
                 None, None, None, None, None,
@@ -473,16 +475,33 @@ def version_sheet(wb, title: str, items: list, qk: str, sk: str | None, desc: st
         if "⚠" in it["memo"]:
             for i in (1, 2, 3, 15, 16, 22, 23):
                 ws.cell(r, i).fill = WARN
+
+    for it in main:
+        r += 1
+        put(it, r)
     first, last = r0 + 1, r
     r += 2
-    ws.cell(r, 13, "합계").font = F_BOLD
+    ws.cell(r, 13, "재료비 합계").font = F_BOLD
     tot = ws.cell(r, 14, f"=SUM(N{first}:N{last})")
     tot.font = F_BOLD
     tot.number_format = "₩#,##0"
+    tot_r = r
     ws.cell(r + 1, 13, "서보 비중").font = F_BOLD
     sh = ws.cell(r + 1, 14, f"=IFERROR(N{first}/N{r},0)")
     sh.font = F_BOLD
     sh.number_format = "0.0%"
+    if extra:
+        r += 3
+        ws.cell(r, 1, "별도 — 재료비 합계에 넣지 않음 (판재 가공·출력 소재·조종기, 보유분 쓰거나 따로 준비)").font = F_BOLD
+        e0 = r + 1
+        for it in extra:
+            r += 1
+            put(it, r)
+        ws.cell(r + 1, 13, "별도 소계").font = F_NOTE
+        ex = ws.cell(r + 1, 14, f"=SUM(N{e0}:N{r})")
+        ex.font = F_NOTE
+        ex.number_format = "₩#,##0"
+    r = tot_r
 
     widths = [9, 24, 34, 6, 6, 7, 10, 6, 11, 10, 12, 10, 12, 12, 8, 20, 16, 7, 11, 8, 7, 40, 60]
     for i, w in enumerate(widths, 1):
@@ -517,7 +536,7 @@ def compare_sheet(ws, refs: dict) -> None:
         cell = ws.cell(7, i, h)
         cell.font = Font(name="Arial", size=10, bold=True, color="FFFFFF")
         cell.fill = HDR
-    cats = list(dict.fromkeys(it["cat"] for v in VERSIONS for it in v[1]))
+    cats = list(dict.fromkeys(it["cat"] for v in VERSIONS for it in v[1] if it["name"] not in EXTRA))
     r = 8
     for cat in cats:
         ws.cell(r, 1, cat).font = F_BASE
@@ -527,7 +546,7 @@ def compare_sheet(ws, refs: dict) -> None:
             cell.number_format = "₩#,##0"
             cell.font = F_BASE
         r += 1
-    ws.cell(r, 1, "합계").font = F_BOLD
+    ws.cell(r, 1, "재료비 합계 (판재 가공·필라멘트·게임패드 제외)").font = F_BOLD
     for j, t in enumerate(titles, 2):
         cell = ws.cell(r, j, f"={refs[t]['total']}")
         cell.font = F_BOLD
