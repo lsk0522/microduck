@@ -277,11 +277,11 @@
   "teardrop_d": [],
   "bed_chamfer": 0,
   "custom": [
-   "발 옆벽 틈 0.15 (z -22.0~), 위 테두리 안쪽 45° 깎기 C1.3"
+   "TPU 끼움(틈 0), 위 테두리 안쪽 45° 깎기 C1.3 (발 채움 자리)"
   ],
   "bed_chamfer_fail": 0,
   "volume_v10": 6234.8,
-  "volume": 6000.8,
+  "volume": 6092.0,
   "valid": true
  },
  "sole_right": {
@@ -290,11 +290,11 @@
   "teardrop_d": [],
   "bed_chamfer": 0,
   "custom": [
-   "발 옆벽 틈 0.15 (z -22.0~), 위 테두리 안쪽 45° 깎기 C1.3"
+   "TPU 끼움(틈 0), 위 테두리 안쪽 45° 깎기 C1.3 (발 채움 자리)"
   ],
   "bed_chamfer_fail": 0,
   "volume_v10": 6234.8,
-  "volume": 6000.9,
+  "volume": 6092.1,
   "valid": true
  },
  "top_head_shell": {

@@ -212,15 +212,15 @@
    "new": 200.4,
    "orig": 201.4
   },
+  "hip_l@hip_l | sole_left@ankle_left": {
+   "config": "walk10",
+   "new": 8.6,
+   "orig": 10.3
+  },
   "banana_pcb_locker@trunk_base | bottom_head_shell@jaw_soft": {
    "config": "walk10",
    "new": 88.1,
    "orig": 90.3
-  },
-  "hip_l@hip_l | sole_left@ankle_left": {
-   "config": "walk10",
-   "new": 8.0,
-   "orig": 10.3
   },
   "xl330@upper_leg_right | foot_right@ankle_right": {
    "config": "right_ankle=90",
@@ -229,7 +229,7 @@
   },
   "xl330@upper_leg_left | sole_left@ankle_left": {
    "config": "walk3",
-   "new": 13.8,
+   "new": 15.4,
    "orig": 24.0
   },
   "power_support@trunk_base | top_head_shell@jaw_soft": {
@@ -237,15 +237,15 @@
    "new": 342.1,
    "orig": 354.7
   },
+  "hip_l@hip_l_2 | sole_right@ankle_right": {
+   "config": "right_knee=-90",
+   "new": 161.2,
+   "orig": 175.8
+  },
   "right_shell@trunk_base | upper_leg_rigidity_plate@upper_leg_right": {
    "config": "walk16",
    "new": 67.0,
    "orig": 86.3
-  },
-  "hip_l@hip_l_2 | sole_right@ankle_right": {
-   "config": "right_knee=-90",
-   "new": 151.8,
-   "orig": 175.8
   }
  }
 }

@@ -339,16 +339,16 @@
   "a": "sole_left@ankle_left",
   "b": "foot_left@ankle_left",
   "same_body": true,
-  "new": 0.33,
-  "real": 0.33,
+  "new": 0.31,
+  "real": 0.31,
   "orig": 0.75
  },
  {
   "a": "sole_right@ankle_right",
   "b": "foot_right@ankle_right",
   "same_body": true,
-  "new": 0.33,
-  "real": 0.33,
+  "new": 0.31,
+  "real": 0.31,
   "orig": 0.79
  },
  {

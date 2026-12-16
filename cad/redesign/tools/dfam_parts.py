@@ -1,8 +1,9 @@
 """부품별 출력 설계 변경 (print_dfam.py 가 부품 이름으로 불러 씀).
 
 foot_* : 발 테두리(플랜지) 아래 수평 턱 2.1 mm → 45° 모따기 채움 C=1.3 (남는 턱 ≤ 0.8 mm, 서포트 없이 출력).
-sole_* : 경질(ABS/PETG) 출력이라 늘어나 끼워지지 않음 → 발 옆벽과 맞닿는 안쪽 벽에 한쪽 0.15 mm 틈,
-         발 채움에 맞춰 위 테두리 안쪽 45° 깎기(틈 0.15 수평). 바닥면·바깥 모양은 그대로.
+sole_* : TPU 95A 출력 (접지부, 2026-12-16 사용자 결정). 원작처럼 늘어나 끼우므로 옆벽 틈 없음(줄 대 줄),
+         발 채움 자리만 위 테두리 안쪽 45° 깎기 (발 채움과 같은 면). 바닥면·바깥 모양은 그대로.
+         경질로 뽑을 때는 SOLE_GAP = 0.15 (옆벽 틈 + 깎기 틈).
 좌표는 부품 좌표(v1.0 STEP·STL 과 같음). 단면은 v1.0 발 STL(닫힌 메시)에서 얻는다.
 """
 from pathlib import Path
@@ -13,7 +14,7 @@ from shapely.ops import unary_union
 
 V10 = Path(__file__).resolve().parent.parent / "dynamixel" / "v1.0"
 C = 1.3        # 모따기 다리 길이 (mm)
-G = 0.15       # sole ↔ foot 옆 틈 (한쪽, mm)
+SOLE_GAP = 0.0  # sole ↔ foot 옆 틈 (한쪽, mm). TPU 0, 경질 출력이면 0.15
 Z_WALL0 = -22.0  # 발 옆벽이 수직인 구간 아래 끝 (부품 좌표 z, 좌우 같음)
 
 
@@ -68,10 +69,14 @@ def _foot(side, solid, log):
 
 def _sole(side, solid, log):
     zf, P, F = _geom(side)
-    wall = _wp(P.buffer(G, join_style=1), Z_WALL0).extrude(zf + 0.5 - Z_WALL0).val()
-    bev = _bevel(P, F, zf, G)
-    out = solid.cut(wall).cut(bev)
-    log["custom"].append(f"발 옆벽 틈 {G} (z {Z_WALL0}~), 위 테두리 안쪽 45° 깎기 C{C}")
+    G = SOLE_GAP
+    out = solid
+    if G > 0:
+        wall = _wp(P.buffer(G, join_style=1), Z_WALL0).extrude(zf + 0.5 - Z_WALL0).val()
+        out = out.cut(wall)
+    bev = _bevel(P, F, zf, G)                    # G=0: 안쪽(P−0.5~P)은 sole 빈 속이라 깎여도 그대로
+    out = out.cut(bev)
+    log["custom"].append((f"발 옆벽 틈 {G} (z {Z_WALL0}~), " if G > 0 else "TPU 끼움(틈 0), ") + f"위 테두리 안쪽 45° 깎기 C{C} (발 채움 자리)")
     return out
 
 

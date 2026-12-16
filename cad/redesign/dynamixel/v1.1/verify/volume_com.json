@@ -135,16 +135,16 @@
   },
   "sole_left": {
    "v10": 6249.6,
-   "v11": 6012.4,
-   "dv_pct": -3.8,
-   "dcom_mm": 0.261,
+   "v11": 6103.3,
+   "dv_pct": -2.34,
+   "dcom_mm": 0.17,
    "watertight": true
   },
   "sole_right": {
    "v10": 6249.6,
-   "v11": 6012.4,
-   "dv_pct": -3.8,
-   "dcom_mm": 0.261,
+   "v11": 6103.3,
+   "dv_pct": -2.34,
+   "dcom_mm": 0.17,
    "watertight": true
   },
   "top_head_shell": {
@@ -184,5 +184,5 @@
   }
  },
  "total_v10": 216489.4,
- "total_v11": 215900.9
+ "total_v11": 216082.9
 }

@@ -19,7 +19,7 @@ NOTE = {
     "top_head_shell": ("A/P", "빌드판에서만 (바닥 곡면 가장자리, 트리)", "ABS 5 mm"),
     "bottom_head_shell": ("A/P", "빌드판에서만 (트리)", "5 mm"),
     "foot_left": ("A/P", "없음 (안쪽 갈비뼈 홈 1 mm 브리지)", "-"), "foot_right": ("A/P", "없음 (안쪽 갈비뼈 홈 1 mm 브리지)", "-"),
-    "sole_left": ("P", "없음", "-"), "sole_right": ("P", "없음", "-"),
+    "sole_left": ("TPU", "없음", "-"), "sole_right": ("TPU", "없음", "-"),
     "jaw_soft": ("A/P", "없음", "ABS 3 mm"), "jaw": ("A/P", "없음", "-"),
     "leg": ("A", "빌드판에서만 (작음)", "5 mm"),
     "ankle_left": ("A", "없음", "3 mm"), "ankle_right": ("A", "없음", "3 mm"),
@@ -47,12 +47,12 @@ for k in sorted(b):
     tot0 += x["support"]; tot1 += y["support"]
     L.append(f"| {k} | {x['support']:.0f} | {x['islands']} | {bed(x):.0f} | {x['height']:.0f} | **{y['support']:.0f}** | {y['islands']} | {bed(y):.0f} | {y['height']:.0f} | {' · '.join(ch) or '-'} | {n[0]} | {n[1]} | {n[2]} |")
 L += ["", f"서포트 면적 합: v1.0 {tot0:.0f} mm² → v1.1 {tot1:.0f} mm² ({100*(tot1-tot0)/tot0:+.0f} %).", "",
-      "재질: A = ABS 권장(서보 열·나사 체결 부위, 크리프 적음), P = PETG 권장(크고 얇은 평판 → 휨 적음, 발바닥은 질김), A/P = 둘 다 무난.", ""]
+      "재질: A = ABS 권장(서보 열·나사 체결 부위, 크리프 적음), P = PETG 권장(크고 얇은 평판 → 휨 적음), A/P = 둘 다 무난, TPU = 접지부(TPU 95A).", ""]
 
 L += ["## 2. 부피·무게중심 (v1.0 → v1.1, 부품 좌표)", "", "| 부품 | v1.0 mm³ | v1.1 mm³ | 변화 | 무게중심 이동 mm |", "|---|---:|---:|---:|---:|"]
 for k, r in vol["parts"].items():
     L.append(f"| {k} | {r['v10']:.0f} | {r['v11']:.0f} | {r['dv_pct']:+.2f} % | {'-' if r['dcom_mm'] != r['dcom_mm'] else r['dcom_mm']} |")
-L += ["", f"합계 {vol['total_v10']:.0f} → {vol['total_v11']:.0f} mm³. 모든 부품 ±5 % 안 (가장 큰 변화: sole −3.8 %, foot +1.2 % — 둘이 한 몸처럼 붙으니 합은 거의 같음).", ""]
+L += ["", f"합계 {vol['total_v10']:.0f} → {vol['total_v11']:.0f} mm³. 모든 부품 ±5 % 안 (가장 큰 변화: sole −2.3 %, foot +1.2 % — sole 테두리 안쪽이 foot 채움으로 옮겨 간 것이라 둘의 합은 같음).", ""]
 
 def rows(x): return {(r["a"], r["b"]): r for r in x}
 A, B = rows(J("asmfit_v1.0.json")), rows(J("asmfit_v1.1.json"))
@@ -67,13 +67,13 @@ L += ["", "늘어난 것은 맞닿는 면(줄 대 줄 접촉)의 메시 근사 �
 I0, I1 = J("interf_v1.0.json"), J("interf_v1.1.json")
 L += ["## 4. 관절 스윕 간섭 (다른 바디끼리)", "",
       f"`verify_sim/interf_mf.py`, 자세 {I1['configs']}개 (관절별 9단계 + 보행 범위 무작위 20). 간섭 쌍 v1.0 {len(I0['pairs'])} → v1.1 {len(I1['pairs'])} (새 쌍 없음).",
-      "변화가 큰 것은 원작에서도 부딪히는 관절 끝 자세(무릎 ±90° 등)의 발 쪽 쌍인데, 발 채움이 sole 자리로 옮겨 간 것이라 foot+sole 합은 줄어듦 (오른 무릎 −90°: 853.9 → 844.4 mm³).", ""]
+      "변화가 큰 것은 원작에서도 부딪히는 관절 끝 자세(무릎 ±90° 등)의 발 쪽 쌍인데, foot 채움이 sole 자리에 들어간 것이라 foot+sole 합은 같음 (오른 무릎 −90°: 853.9 → 853.8 mm³).", ""]
 
-L += ["## 5. sole ↔ foot 맞춤 (연질 → 경질)", "",
-      "v1.0 sole 은 고무가 늘어나 발 아래에 끼워지는 설계(옆벽 틈 0). 경질 출력에서는 끼워지지 않으므로:",
-      "- 발 옆벽(수직 구간 z −22 ~ −18.34)과 sole 안쪽 벽 사이 한쪽 **0.150 mm** (측정 p1/p50/p99 0.148/0.150/0.150).",
-      "- 발 플랜지 아래 45° 채움과 sole 위 테두리 안쪽 45° 깎기 사이 법선 틈 **0.106 mm**.",
-      "- 바닥면·테두리 윗면(약 80 mm²)은 그대로 맞닿음 → 높이·발 모양 변화 없음. 고정은 접착(순간접착제/에폭시) 또는 미끄럼 방지 패드.",
+L += ["## 5. sole(TPU) ↔ foot 맞춤", "",
+      "sole 은 접지부라 TPU 95A 로 출력 (원작과 같이 늘어나 발 아래에 끼움, 옆벽 틈 0).",
+      "- foot 플랜지 아래 45° 채움(C1.3) 자리만 sole 위 테두리 안쪽을 같은 45° 로 깎음 → 두 면이 맞닿음 (측정 틈 0, 파고듦 ≤ 0.018 mm = 메시 근사).",
+      "- 남은 sole 테두리 윗면 0.7–0.8 mm 는 foot 플랜지 아랫면에 그대로 닿음 → 높이·발 모양 변화 없음.",
+      "- 경질로 뽑아야 하면 `dfam_parts.SOLE_GAP = 0.15` 로 다시 만들면 옆벽 0.15 mm 틈 + 경사면 틈이 들어감.",
       "", "![foot/sole 단면](img/foot_sole_section.png)", "",
       "| v1.0 발 (빨강 = 서포트) | v1.1 발 |", "|---|---|", "| ![](img/foot_left_v1.0.png) | ![](img/foot_left_v1.1.png) |", ""]
 (VF / "print_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
