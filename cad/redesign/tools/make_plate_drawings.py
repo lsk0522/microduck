@@ -48,6 +48,7 @@ HID = (0, (2.5, 1.2))                             # 숨은선
 
 PLATES = [
     dict(part="upper_leg_rigidity_plate", no="MD-DXL-P01", item=1, en="UPPER LEG PLATE", ko="허벅지 보강판", qty=2, t=1.0,
+         revB=("무릎 여유 홈 복원 (무릎 가동 61° → 71°)", "2026-12-17"), dimx=[26.28], dimy=[21.5],
          scale=2, step="3단계 허벅지",
          extra=["Ø19 = 고관절 피치·무릎 축 (베어링 16×22×4 외륜 받침), 키우지 말 것.",
                 "Ø2.2 = XL330 프레임 관통 구멍과 동심 → XL330 동봉 M2×6 탭볼트.", "장공 2개는 경량용."]),
@@ -401,7 +402,7 @@ def sheet(ax, P, commit, today, rows, scale_txt, dwg, title1, title2="MICRODUCK 
     T(ax, xt + 48, Y0 + RH * 3.0, title2, 3.8, "center", "center")
     T(ax, xt + 44, Y0 + RH, dwg, 5.0, "center", "center")
     L(ax, [xm + 160, xm + 160], [Y0, Y0 + RH * 2], 0.25)
-    T(ax, xm + 170, Y0 + RH, "A", 4.0, "center", "center")
+    T(ax, xm + 170, Y0 + RH, "B" if ((P is not None and P.get("revB")) or (P is None and any(q.get("revB") for q in PLATES))) else "A", 4.0, "center", "center")
     # 개정란
     rx, rw = 10, 130
     rc = [0, 12, 82, 106, 130]
@@ -417,7 +418,12 @@ def sheet(ax, P, commit, today, rows, scale_txt, dwg, title1, title2="MICRODUCK 
                              closed=True, fill=False, ec=INK, lw=0.25 * 2.835))
     T(ax, rx + 6, 10 + RH + 1.2, "A", 1.8, "center", style="normal")
     T(ax, rx + 14, 10 + RH + 1.1, "최초 작성 · 재질 A5052-H32 → A6061-T6", 2.4)
-    T(ax, rx + 94, 10 + RH + 1.1, today, 2.3, "center")
+    T(ax, rx + 94, 10 + RH + 1.1, "2026-12-12", 2.3, "center")
+    revs = [P["revB"]] if P is not None and P.get("revB") else [p["revB"] for p in PLATES if p.get("revB")] if P is None else []
+    for txt, day in revs[:1]:
+        T(ax, rx + 6, 10 + RH * 2 + 1.2, "B", 1.8, "center", style="normal")
+        T(ax, rx + 14, 10 + RH * 2 + 1.1, (txt if P is not None else "P01 " + txt), 2.4)
+        T(ax, rx + 94, 10 + RH * 2 + 1.1, day, 2.3, "center")
 
 
 # ── 부품 도면 1장 ─────────────────────────────────────────────────────────
@@ -493,8 +499,8 @@ def draw_plate(P, g, commit, today):
         view_keep = sg.box(sx0 - 3, oy - 3, fx + 3, oy + Hp + 12)
 
     # 누진 치수 (기점 = 외곽 왼쪽 아래 = 데이텀 A·B 교점)
-    xs = [h["c"][0] for h in g["holes"]] + [0, g["W"]]
-    ys = [h["c"][1] for h in g["holes"]] + [0, g["H"]]
+    xs = [h["c"][0] for h in g["holes"]] + [0, g["W"]] + P.get("dimx", [])   # dimx/dimy: 외곽 홈 모서리
+    ys = [h["c"][1] for h in g["holes"]] + [0, g["H"]] + P.get("dimy", [])
     featx = {round(h["c"][0], 2): tp(*h["c"])[1] - (h["d"] / 2 if h["kind"] == "원" else h["w"] / 2) * S
              for h in g["holes"]}
     featy = {round(h["c"][1], 2): tp(*h["c"])[0] - (h["d"] / 2 if h["kind"] == "원" else h["w"] / 2) * S
@@ -503,6 +509,10 @@ def draw_plate(P, g, commit, today):
     featx.setdefault(round(g["W"], 2), oy + S * min(p[1] for p in pts_out if p[0] > g["W"] - 0.05))
     featy.setdefault(0.0, ox + S * min(p[0] for p in pts_out if p[1] < 0.05))
     featy.setdefault(round(g["H"], 2), ox + S * min(p[0] for p in pts_out if p[1] > g["H"] - 0.05))
+    for v in P.get("dimx", []):
+        featx.setdefault(round(v, 2), oy + S * min(p[1] for p in pts_out if abs(p[0] - v) < 0.05))
+    for v in P.get("dimy", []):
+        featy.setdefault(round(v, 2), ox + S * min(p[0] for p in pts_out if abs(p[1] - v) < 0.05))
     running_dim(ax, xs, lambda v: ox + S * v, oy - 14, "x", featx)
     running_dim(ax, ys, lambda v: oy + S * v, ox - 14, "y", featy)
     dim_h(ax, ox, ox + Wp, oy - 31, fmt(g["W"]), ext_from=(oy - 19, oy - 19))

@@ -1,7 +1,7 @@
 # Microduck 다이나믹셀 v1.1 출력판 (0.4 노즐 · ABS / PETG)
 
 v1.0(원작, 사출 성형품 같은 형상)을 **FDM 출력용으로 고친 판**. 관절 축·혼 방향·가동 범위·서보/베어링/판재 체결 위치는 v1.0 과 같다.
-CNC 판재 4종은 v1.0 그대로 (`../v1.0/drawings/`). 재질: 접지부 **sole 은 TPU 95A**, 나머지는 ABS 또는 PETG (jaw_soft·soft_mouth_top 은 경질로 바꿔도 맞춤 변화 없음, TPU 로 뽑아도 됨).
+CNC 판재 4종은 주문용 폴더 [`../cnc/`](../cnc/) (STEP·DXF·도면, 2026-12-17 최종 확인 — P01 개정 B). 재질: 접지부 **sole 은 TPU 95A**, 나머지는 ABS 또는 PETG (jaw_soft·soft_mouth_top 은 경질로 바꿔도 맞춤 변화 없음, TPU 로 뽑아도 됨).
 
 | 위치 | 내용 |
 |---|---|
