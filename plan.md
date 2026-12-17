@@ -149,6 +149,8 @@ sim2real 격차의 대부분은 액추에이터에서 생긴다(원본 README). 
 
 ### 3.3 단계 3 — 원본 형상 출력·조립
 
+> **2026-12-17 결정: 머리를 먼저 완성한다 (마일스톤 M1)** → [`plan-head.md`](plan-head.md). 머리 출력물·HAT v1·카메라·ToF·오디오·부리 서보를 몸통보다 먼저.
+
 - `cad/reference/parts.csv`의 "출력(경질)" 부품은 ABS(2026-11-01 결정, 처음 계획은 PETG), "출력(연질)"은 TPU 95A.
   원작 형상은 서포트가 많이 필요하다 (특히 머리 셸 2개·전원부·머리 모터 지지대) → **4.6절 출력 간편화 설계 변경** 참고.
 - 경질 실부피 합 약 207 cm³, 연질 약 34 cm³. 인필 30–40 %, 벽 3–4개 (관절부는 100 % 권장).
@@ -218,12 +220,12 @@ sim2real 격차의 대부분은 액추에이터에서 생긴다(원본 README). 
 ### 3.9 단계 9 — 자작 HAT (65 × 30 mm)
 
 원본 MJCF에 `elec_rpi_robot_hat_pcb`(65×30×0.8 mm)가 있다. 같은 자리에 들어가도록 KiCad로 설계:
-- SN74LVC2G241 반이중 버퍼 (ROBOTIS 레퍼런스 회로) → Radxa UART2(TX/RX) + 방향 제어 GPIO.
+- 반이중 서보 버스 → Radxa UART2(TX/RX). ⚠ 원본 런타임은 방향 GPIO를 제어하지 않음 → 에코 없는 자동 방향 회로 또는 커널 RS485(RTS) 필요 ([`plan-head.md`](plan-head.md) 3.2절). SN74LVC2G241 + GPIO 안은 보류.
 - 5 V 강압(3 A 이상) — 목 버스 케이블로 올라온 2S를 받아 SBC에 준다. 버스용 JST EH 3핀 ×1–2 (목 줄, 여분).
 - 배터리·퓨즈·스위치·버스 허브(3핀 ×4)는 **몸통 전원부**에 둔다 (HAT는 머리 안이고 배터리·다리는 몸통이라).
 - IMU 브리지(ID 200)는 **몸통**에 따로 둔다 — 정책 관측이 몸통 IMU다. HAT에 넣으면 머리 IMU가 되어 맞지 않는다.
 - 배선 권장안: [`docs/assembly/OPERATION.md`](docs/assembly/OPERATION.md) 3절.
-- (선택) TLV320AIC3104 코덱 — 원본 런타임이 이 코덱을 전제로 한다.
+- TLV320AIC3104 코덱 (I²C3 0x18, I²S3, 12 MHz 발진기 MCLK) + 라인 출력 → 스피커 앰프, 아날로그 마이크 → Mic3R, ToF용 Qwiic 커넥터 — 원본 HAT와 같게 ([`plan-head.md`](plan-head.md) 3절).
 - 완료 후 `robotd.toml`의 `port = "/dev/ttyS2"` 기본값 그대로 사용.
 
 ---

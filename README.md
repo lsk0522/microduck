@@ -23,6 +23,7 @@ Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개�
 | 알고 싶은 것 | 문서 |
 |---|---|
 | 다이나믹셀 트랙 전체 계획 (결정 사항, 단계별 구현, 시뮬레이션, 학습) | [`plan.md`](plan.md) |
+| **지금 목표: 머리 먼저 완성 (M1)** — 범위·부품·HAT 사양·벤치 순서 | [`plan-head.md`](plan-head.md) |
 | 일반 서보 트랙 계획 (토크 분석, 1.5배 설계, 피드백 개조, Pi 제어, 재학습) | [`plan-hobby-servo.md`](plan-hobby-servo.md) |
 | 부품·가격·구매 링크 (3개 버전 비교, 알리 우선 · 디바이스마트·네이버 최저가 비교 칸) | [`bom/BOM.xlsx`](bom/BOM.xlsx), [`bom/BOM.csv`](bom/BOM.csv), [`bom/BOM_hobby_servo.csv`](bom/BOM_hobby_servo.csv) |
 | **조립 가이드 PDF** (나사 BOM 126개, 16단계, 1:1 하드웨어 도면, 기하 검증) | [`docs/assembly/`](docs/assembly/) |
