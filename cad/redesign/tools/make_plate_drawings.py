@@ -48,20 +48,20 @@ HID = (0, (2.5, 1.2))                             # 숨은선
 
 PLATES = [
     dict(part="upper_leg_rigidity_plate", no="MD-DXL-P01", item=1, en="UPPER LEG PLATE", ko="허벅지 보강판", qty=2, t=1.0,
-         revB=("무릎 여유 홈 복원 (무릎 가동 61° → 71°)", "2026-12-17"), dimx=[26.28], dimy=[21.5],
+         revs=[("B", "무릎 여유 홈 복원 (무릎 가동 61° → 71°)", "2026-12-17"), ("C", "M2 구멍 Ø2.2 → Ø2.4 (조립 여유)", "2026-12-19")], dimx=[26.28], dimy=[21.5],
          scale=2, step="3단계 허벅지",
          extra=["Ø19 = 고관절 피치·무릎 축 (베어링 16×22×4 외륜 받침), 키우지 말 것.",
-                "Ø2.2 = XL330 프레임 관통 구멍과 동심 → XL330 동봉 M2×6 탭볼트.", "장공 2개는 경량용."]),
+                "Ø2.4 (M2 여유, ISO 273 중간) = XL330 프레임 구멍과 동심 → XL330 동봉 M2×6 탭볼트.", "장공 2개는 경량용."]),
     dict(part="trunk_base", no="MD-DXL-P02", item=2, en="TRUNK BASE PLATE", ko="몸통 바닥판", qty=1, t=1.0, scale=2,
          step="5단계 몸통",
          extra=["Ø19 = 좌·우 고관절 요 축 (베어링 16×22×4 외륜 받침), 키우지 말 것.",
-                "Ø2.3: M2×6 ×2 (서보) + M2×8 ×2 (power_support·서보 관통).", "장공은 배선·경량용."]),
+                "Ø2.4 (M2 여유): M2×6 ×2 (서보) + M2×8 ×2 (power_support·서보 관통).", "장공은 배선·경량용."]),
     dict(part="bearing_roll", no="MD-DXL-P03", item=3, en="HIP ROLL BEARING PLATE", ko="고관절 롤 베어링판", qty=2, t=1.0,
          scale=3, step="7단계 고관절 롤",
          extra=["Ø19 = 고관절 롤 축 (베어링 16×22×4 외륜 받침), 키우지 말 것.",
-                "Ø2.2: M2×6 ×2 (서보) + M2×4 ×2 (yaw2roll 출력물)."]),
+                "Ø2.4 (M2 여유): M2×6 ×2 (서보) + M2×4 ×2 (yaw2roll 출력물)."]),
     dict(part="neck", no="MD-DXL-P04", item=4, en="NECK SIDE PLATE", ko="목 옆판", qty=2, t=2.0, scale=5, step="9단계 목",
-         extra=["Ø2.3 = 두 서보 프레임 관통 구멍과 동심 → M2×6 ×4 (판 1장)."]),
+         extra=["Ø2.4 (M2 여유) = 두 서보 프레임 구멍과 동심 → M2×6 ×4 (판 1장)."]),
 ]
 HOLE_TOL = {19.0: "±0.2"}                         # 나머지 구멍은 보통 공차 (0.5–6: ±0.1)
 
@@ -402,28 +402,34 @@ def sheet(ax, P, commit, today, rows, scale_txt, dwg, title1, title2="MICRODUCK 
     T(ax, xt + 48, Y0 + RH * 3.0, title2, 3.8, "center", "center")
     T(ax, xt + 44, Y0 + RH, dwg, 5.0, "center", "center")
     L(ax, [xm + 160, xm + 160], [Y0, Y0 + RH * 2], 0.25)
-    T(ax, xm + 170, Y0 + RH, "B" if ((P is not None and P.get("revB")) or (P is None and any(q.get("revB") for q in PLATES))) else "A", 4.0, "center", "center")
+    T(ax, xm + 170, Y0 + RH, rev_list(P)[-1][0], 4.0, "center", "center")
     # 개정란
+    revs = rev_list(P)
+    nr = max(2, len(revs))
     rx, rw = 10, 130
     rc = [0, 12, 82, 106, 130]
-    box(ax, rx, 10, rw, RH * 3, 0.5)
-    for k in (1, 2):
+    box(ax, rx, 10, rw, RH * (nr + 1), 0.5)
+    for k in range(1, nr + 1):
         L(ax, [rx, rx + rw], [10 + RH * k] * 2, 0.25)
     for k in (1, 2, 3):
-        L(ax, [rx + rc[k]] * 2, [10, 10 + RH * 3], 0.25)
+        L(ax, [rx + rc[k]] * 2, [10, 10 + RH * (nr + 1)], 0.25)
     for k, s in enumerate(["NO", "REVISION", "DATE", "APPROVED"]):
         T(ax, rx + (rc[k] + rc[k + 1]) / 2, 10 + 1.1, s, 2.3, "center", style="normal")
-    for k in (1, 2):
+    for k, (lt, txt, day) in enumerate(revs, start=1):
         ax.add_patch(Polygon([(rx + 3.4, 10 + RH * k + 0.8), (rx + 8.6, 10 + RH * k + 0.8), (rx + 6, 10 + RH * (k + 1) - 0.5)],
                              closed=True, fill=False, ec=INK, lw=0.25 * 2.835))
-    T(ax, rx + 6, 10 + RH + 1.2, "A", 1.8, "center", style="normal")
-    T(ax, rx + 14, 10 + RH + 1.1, "최초 작성 · 재질 A5052-H32 → A6061-T6", 2.4)
-    T(ax, rx + 94, 10 + RH + 1.1, "2026-12-12", 2.3, "center")
-    revs = [P["revB"]] if P is not None and P.get("revB") else [p["revB"] for p in PLATES if p.get("revB")] if P is None else []
-    for txt, day in revs[:1]:
-        T(ax, rx + 6, 10 + RH * 2 + 1.2, "B", 1.8, "center", style="normal")
-        T(ax, rx + 14, 10 + RH * 2 + 1.1, (txt if P is not None else "P01 " + txt), 2.4)
-        T(ax, rx + 94, 10 + RH * 2 + 1.1, day, 2.3, "center")
+        T(ax, rx + 6, 10 + RH * k + 1.2, lt, 1.8, "center", style="normal")
+        T(ax, rx + 14, 10 + RH * k + 1.1, txt, 2.4)
+        T(ax, rx + 94, 10 + RH * k + 1.1, day, 2.3, "center")
+
+
+def rev_list(P):
+    """개정 이력 (A 최초 + 부품별/공통). P=None 이면 표지용 묶음."""
+    a = [("A", "최초 작성 · 재질 A5052-H32 → A6061-T6", "2026-12-12")]
+    common = ("M2 구멍 Ø2.2/2.3 → Ø2.4 (조립 여유)", "2026-12-19")
+    if P is None:
+        return a + [("B", "P01 무릎 여유 홈 복원", "2026-12-17"), ("C", "P01–P04 " + common[0], common[1])]
+    return a + (P["revs"] if P.get("revs") else [("B",) + common])
 
 
 # ── 부품 도면 1장 ─────────────────────────────────────────────────────────
