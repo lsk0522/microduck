@@ -49,7 +49,7 @@
     24.277,
     25.001
    ],
-   "edge": 3.308
+   "edge": 3.9
   },
   {
    "kind": "circle",
@@ -85,6 +85,6 @@
  "inner_corners": [],
  "fails": [],
  "warns": [],
- "net_area_mm2": 873.7,
- "mass_g": 2.359
+ "net_area_mm2": 874.6,
+ "mass_g": 2.361
 }
