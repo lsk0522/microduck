@@ -14,9 +14,10 @@ Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개�
 | 부품 하나를 CAD로 열기 | [`ready_to_use/parts_step/`](ready_to_use/parts_step/) — STEP 26개 |
 | 로봇 전체를 CAD로 열기 | [`ready_to_use/assembly_step/`](ready_to_use/assembly_step/) — STEP 1개 |
 | 알루미늄 판 가공 주문 | [`ready_to_use/cnc_plates/`](ready_to_use/cnc_plates/) — 판 4종의 `step/` `dxf/` `drawings_pdf/` |
+| 모터 번호·설정 넣기 | `START_HERE.bat` → **4** |
 | 조립 | [조립 가이드 PDF](ready_to_use/assembly_guide/Microduck_Assembly_Guide.pdf) |
 | 부품 구매 | [`bom/BOM.xlsx`](bom/BOM.xlsx) |
-| Windows에서 실행 | `START_HERE.bat` 더블클릭 — [.bat 파일 설명](bat/README.md) |
+| Windows에서 실행 | `START_HERE.bat` 더블클릭: 업데이트, U2D2·모터 설정, 디버깅, 로봇 설정값 — [메뉴 설명](bat/README.md) |
 
 출력 수량·재질·가공 수량은 [`ready_to_use/README.md`](ready_to_use/README.md) 에 있다.
 
@@ -64,6 +65,7 @@ microduck/
 │   └── assembly_guide/                조립 가이드 PDF
 │
 ├── bat/                               메뉴가 부르는 .bat 파일과 설명
+├── tools/manager/                     START_HERE 메뉴 프로그램 (모터, 설정값, 디버깅)
 ├── bom/                               부품 목록·가격·구매 링크
 │
 ├── cad/                               설계 원본
@@ -97,7 +99,7 @@ microduck/
 ## 설치와 실행 (Windows)
 
 1. [`install_microduck_to_desktop.bat`](install_microduck_to_desktop.bat) 을 내려받아 더블클릭한다. 바탕화면에 `Microduck` 폴더와 바로가기가 생긴다.
-2. 그다음부터는 `START_HERE.bat` 만 쓴다. GitHub의 최신 파일은 메뉴 **7** 로 받는다.
+2. 그다음부터는 `START_HERE.bat` 만 쓴다. GitHub의 최신 파일은 메뉴 **1** 로 받는다. 모터 설정과 디버깅, 로봇 설정값도 같은 메뉴에 있다.
 
 ### 명령줄 (Windows / Linux / macOS)
 

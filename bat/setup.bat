@@ -33,7 +33,7 @@ if errorlevel 1 (
   exit /b 1
 )
 echo [3/3] Checking packages ...
-uv run python -c "import mujoco, trimesh, ezdxf, openpyxl, shapely; print('mujoco', mujoco.__version__, '- all OK')"
+uv run python -c "import mujoco, trimesh, ezdxf, openpyxl, shapely, dynamixel_sdk, serial, tomlkit; print('mujoco', mujoco.__version__, '- all OK')"
 if errorlevel 1 (
   echo [x] Package check failed.
   pause

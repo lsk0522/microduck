@@ -14,3 +14,5 @@ renders/
 *.f3d
 local_archive/
 *.lnk
+# 이 PC에서 바꾼 설정값 (START_HERE 메뉴 5·8·9)
+settings/

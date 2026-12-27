@@ -44,5 +44,5 @@ Fusion 클라우드 `개인/microduck_dynamixel_v1.0/1_microduck_dynamixel_v1.0`
 
 ## 이 폴더를 고치는 방법
 
-여기 있는 파일은 `cad/` 와 `docs/` 원본의 복사본이다. 원본을 고친 뒤 `START_HERE.bat` 메뉴 **12**
+여기 있는 파일은 `cad/` 와 `docs/` 원본의 복사본이다. 원본을 고친 뒤 `START_HERE.bat` 메뉴 **10 → 12**
 (또는 `uv run python cad/tools/collect_ready_files.py`)를 실행하면 다시 맞춰진다. 여기 파일을 직접 고치면 그때 덮어써진다.

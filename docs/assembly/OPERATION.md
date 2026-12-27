@@ -83,6 +83,8 @@
 
 ### 장착 순서
 
+Windows에서는 `START_HERE.bat` 메뉴로 같은 일을 한다: 1번 = 메뉴 **4**, 2번 = 메뉴 **6 → 1**, 4·5번 = 메뉴 **6**.
+
 1. 서보 1개씩 설정: `python docs/assembly/tools/dxl_zero.py setup --port COM5 --new-id 23`
    (ID, 1 Mbps, return delay 0, PWM slope 255, shutdown 52, 무릎 homing −512, drive mode 0, 위치 제어).
 2. 원점으로 보내고 **토크를 켠 채** 둔다: `dxl_zero.py zero --port COM5 --ids 23`. 벤치 전원은 5 V면 된다. 원점 A/B 그림과 같은지 본다.
@@ -259,11 +261,11 @@ Pollen의 실제 배선 경로는 공개돼 있지 않다. 아래는 부품 배�
 
 | 레벨 | 무엇 | 명령 / Windows 메뉴 | 필요 | 확인할 것 |
 |---|---|---|---|---|
-| 1 | 모델 보기 | `uv run python -m mujoco.viewer --mjcf=cad/reference/microduck/scene.xml` · START_HERE 1 | CPU | 키프레임 `INIT` = 모든 서보 2048 (원점 그림과 같음). Control 슬라이더로 + 방향 확인 |
-| 1 | 토크 점검 | `uv run python sim/check_model.py --servo xl330 --vin 7.4 --key STAND` · START_HERE 2 | CPU | 관절별 필요 토크 vs 정지토크 |
-| 2 | 정책을 키보드로 | `uv run scripts/infer_policy.py --walking walk.onnx --standing stand.onnx` (microduck_rl) · START_HERE 9 | CPU, Linux 권장 | `--save-csv`로 기록해 실물과 비교, `--no-bam`으로 이상적 PD와 비교 |
+| 1 | 모델 보기 | `uv run python -m mujoco.viewer --mjcf=cad/reference/microduck/scene.xml` · START_HERE 10 → 1 | CPU | 키프레임 `INIT` = 모든 서보 2048 (원점 그림과 같음). Control 슬라이더로 + 방향 확인 |
+| 1 | 토크 점검 | `uv run python sim/check_model.py --servo xl330 --vin 7.4 --key STAND` · START_HERE 10 → 2 | CPU | 관절별 필요 토크 vs 정지토크 |
+| 2 | 정책을 키보드로 | `uv run scripts/infer_policy.py --walking walk.onnx --standing stand.onnx` (microduck_rl) · START_HERE 10 → 9 | CPU, Linux 권장 | `--save-csv`로 기록해 실물과 비교, `--no-bam`으로 이상적 PD와 비교 |
 | 3 | 실제 런타임 + MuJoCo | `scripts/duck-sim` → `drive 0.15 0`, `ctl health`, `monitor`, `down` (microduck) | Linux, Rust | robotd가 실물과 같은 코드로 돈다. 실시간 1.0× 미만이면 넘어진다 |
-| 학습 | 걷기 정책 | `uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096` → `play` → `scripts/export.py` · START_HERE 10 | NVIDIA GPU (또는 `--hf-jobs`) | 배포는 export.py로 만든 ONNX만, Backlash 변형 우선 |
+| 학습 | 걷기 정책 | `uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096` → `play` → `scripts/export.py` · START_HERE 10 → 10 | NVIDIA GPU (또는 `--hf-jobs`) | 배포는 export.py로 만든 ONNX만, Backlash 변형 우선 |
 
 시뮬레이션 ↔ 실물 맞추기: 원점(`zero --all` = `INIT`), 부호(슬라이더 = `robotctl monitor`), 기본 자세(`home --all` = DEFAULT_POSITION),
 동특성(같은 명령을 양쪽에서 → 관절각·기울기 비교. 백래시 ±1°, 마찰, 지연 3–6틱, 전압 강하 순으로 의심).

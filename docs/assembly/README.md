@@ -29,7 +29,7 @@
 
 ## 다시 만들기
 
-Windows: `START_HERE.bat` → **11**. 명령줄 (저장소 루트):
+Windows: `START_HERE.bat` → **10 → 11**. 명령줄 (저장소 루트):
 
 ```bash
 uv run python docs/assembly/tools/find_holes.py cad/reference/microduck/assets docs/assembly/data/holes.json   # 몇 분
