@@ -11,6 +11,7 @@ Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개�
 | 하고 싶은 일 | 여는 곳 |
 |---|---|
 | 3D 프린터로 출력 | [`ready_to_use/print_stl/`](ready_to_use/print_stl/) — STL 26개, 출력 방향으로 놓여 있음 |
+| Bambu Studio에서 배치된 상태로 열기 | [`bambu_studio/`](bambu_studio/) — P1S용, 플레이트 7개 |
 | 부품 하나를 CAD로 열기 | [`ready_to_use/parts_step/`](ready_to_use/parts_step/) — STEP 26개 |
 | 로봇 전체를 CAD로 열기 | [`ready_to_use/assembly_step/`](ready_to_use/assembly_step/) — STEP 1개 |
 | 알루미늄 판 가공 주문 | [`ready_to_use/cnc_plates/`](ready_to_use/cnc_plates/) — 판 4종의 `step/` `dxf/` `drawings_pdf/` |
@@ -64,6 +65,7 @@ microduck/
 │   ├── cnc_plates/                    CNC 판: step/ dxf/ drawings_pdf/
 │   └── assembly_guide/                조립 가이드 PDF
 │
+├── bambu_studio/                      Bambu Studio 배치 파일 (.3mf)
 ├── bat/                               메뉴가 부르는 .bat 파일과 설명
 ├── tools/manager/                     START_HERE 메뉴 프로그램 (모터, 설정값, 디버깅)
 ├── bom/                               부품 목록·가격·구매 링크
@@ -130,6 +132,6 @@ uv run python cad/tools/collect_ready_files.py             # ready_to_use 갱신
 
 - 원본: [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) (Apache-2.0),
   [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) (코드 Apache-2.0).
-- `cad/reference/**/*.stl`, `cad/plates/**` 와 그 수정본(`cad/redesign/`, `ready_to_use/` 의 형상 포함): **CC BY-NC-SA 4.0**, © Pollen Robotics — 비상업 용도 전용.
+- `cad/reference/**/*.stl`, `cad/plates/**` 와 그 수정본(`cad/redesign/`, `ready_to_use/`, `bambu_studio/` 의 형상 포함): **CC BY-NC-SA 4.0**, © Pollen Robotics — 비상업 용도 전용.
 - 참고 프로젝트: [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) (저장소 Apache-2.0, CAD 라이선스 확인 필요).
 - 이 저장소는 Pollen Robotics / Hugging Face와 관련이 없는 개인 프로젝트다.

@@ -7,3 +7,4 @@
 *.xlsx binary
 *.stl  binary
 *.dxf  text
+*.3mf  binary
