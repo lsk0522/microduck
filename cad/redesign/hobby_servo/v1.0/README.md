@@ -8,7 +8,7 @@
 | 위치 | 내용 |
 |---|---|
 | Fusion `개인/microduck_hobby_servo_v1.0/1_microduck_hobby_servo_v1.0` | **어셈블리** (몸체 15 = MJCF 바디, 관절 14 = MJCF 관절, 출력 부품 18 + 셸 9 + 구매품 42 + 전장 10) |
-| `1_microduck_hobby_servo_v1.0.step.zip` | 어셈블리 STEP (관절각 0, 압축 16 MB — 원본 108 MB는 GitHub 한도 초과라 저장소에 안 올림) |
+| `microduck_hobby_servo_v1.0.step.zip` | 어셈블리 STEP (관절각 0, 압축 16 MB — 원본 108 MB는 GitHub 한도 초과라 저장소에 안 올림) |
 | `parts/<부품>/` | 부품별 STEP·STL (mm). 출력 부품은 몸통 좌표, 셸·구매품은 부품 좌표 |
 | `BOM_hobby_servo_v1.0.xlsx/.csv` | 부품마다 무엇인지·수량·재질·질량·파일 + 나사 |
 | `mjcf/` | MuJoCo 모델 (원본 구조 ×1.5, 새 메시·질량·관성, 발바닥 충돌) |

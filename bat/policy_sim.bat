@@ -6,12 +6,12 @@ cd /d "%~dp0.."
 set "PATH=%USERPROFILE%\.local\bin;%PATH%"
 echo ================================================
 echo  Drive a trained walking policy (.onnx) with the keyboard
-echo  Uses external\microduck_rl  (run 08 first)
+echo  Uses external\microduck_rl  (run menu 8 first)
 echo  EXPERIMENTAL on Windows: microduck_rl targets Linux + CUDA.
 echo  If "uv sync" fails here, use Ubuntu or WSL2 instead.
 echo ================================================
 if not exist "external\microduck_rl\pyproject.toml" (
-  echo [x] external\microduck_rl not found. Run 08_get_reference_repos.bat first.
+  echo [x] external\microduck_rl not found. Run get_reference_repos.bat first.
   pause
   exit /b 1
 )

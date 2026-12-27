@@ -46,8 +46,8 @@ cad/
 ├── fusion/
 │   ├── scripts/             ← Claude가 작성한 Fusion API 스크립트 (git 관리)
 │   └── params/              ← 매개변수 CSV (fusion_params.csv 복사본 + 서보·공차)
-├── redesign/                ← 트랙 A 결과 (step/, stl/, mjcf/, CHANGELOG.md)
-├── hobby_servo/             ← 트랙 B 결과 + reference_1.5x/ (1.5배 기준 치수)
+├── redesign/                ← 결과 (dynamixel/, hobby_servo/, mg996r/ → 버전별 parts, mjcf, verify)
+├── hobby_servo/             ← reference_1.5x/ (1.5배 기준 치수)
 ├── plates/                  ← 판재 DXF
 └── reference/               ← 원본 (수정 금지)
 ```

@@ -10,7 +10,7 @@ echo   1  Local GPU  (needs NVIDIA CUDA; Linux/WSL2 strongly recommended)
 echo   2  Hugging Face Jobs (cloud GPU, paid; run "hf auth login" first)
 echo ================================================
 if not exist "external\microduck_rl\pyproject.toml" (
-  echo [x] external\microduck_rl not found. Run 08_get_reference_repos.bat first.
+  echo [x] external\microduck_rl not found. Run get_reference_repos.bat first.
   pause
   exit /b 1
 )

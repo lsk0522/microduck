@@ -8,8 +8,8 @@
 | 위치 | 내용 |
 |---|---|
 | Fusion `개인/microduck_mg996r_v1.0/1_microduck_mg996r_v1.0` | **어셈블리** (몸체 15, 관절 14, 출력 18 + 셸 9 + 구매품 42 + 전장 10) |
-| 바탕화면 `마이크로덕_설계/3_MG996R_v1.0.f3d` | 같은 어셈블리 파일 복사본 |
-| `1_microduck_mg996r_v1.0.step.zip` | 어셈블리 STEP (압축 16 MB, 원본 107 MB는 저장소 제외) |
+| PC `ready_to_use/fusion_f3d/old_v1.0/mg996r_v1.0.f3d` (저장소 밖) | 같은 어셈블리 파일 복사본 |
+| `microduck_mg996r_v1.0.step.zip` | 어셈블리 STEP (압축 16 MB, 원본 107 MB는 저장소 제외) |
 | `parts/<부품>/` | 부품별 STEP·STL |
 | `BOM_mg996r_v1.0.xlsx/.csv` | 부품·나사 목록 |
 | `mjcf/`, `layout/`, `verify/` | MuJoCo 모델, 설계 데이터, 검증 |

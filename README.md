@@ -1,136 +1,133 @@
 # Microduck 클론
 
 Pollen Robotics / Hugging Face의 25 cm 2족 오리 로봇 **Microduck**을 개인 목적으로 재현하고 재설계하는 프로젝트.
-서보 종류에 따라 두 트랙으로 진행한다.
 
 ![reference model](docs/images/microduck_iso.png)
 
-## 한눈에 보기
+## 바로 쓰는 파일
 
-| | A. 다이나믹셀 — 오리지널 | A. 다이나믹셀 — 저렴한 버전 | B. 일반 서보 |
-|---|---|---|---|
-| 서보 | XL330-M288-T 15개 (예비 없음) | XL330-M288-T 14개 (부리 고정) | MG996R 11 + MG90S 4 |
-| 크기·무게 | 25 cm, 약 0.74 kg | 25 cm, 약 0.74 kg | 약 37 cm (1.5배), 1.4–1.7 kg (추정) |
-| 제어기 | Radxa Zero 3W + UART 서보 버스 | 동일 | Raspberry Pi Zero 2W + PCA9685 + ADS1115 |
-| 센서 | 몸통 IMU + ToF + 카메라 + 오디오 | 몸통 IMU | 몸통 IMU, 서보 위치는 가변저항 개조로 측정 |
-| CAD | Pollen 형상 기반 Fusion 재설계 | 동일 | 1.5배 새 설계 (Open Duck Mini v2 다리 참고) |
-| 정책·런타임 | Pollen 것 그대로 | 부리 제외 패치 | 새 액추에이터 모델로 재학습, 파이썬 런타임 작성 |
-| 난이도 | 중 | 중 | 상 |
-| **재료비** (정가 최저가, 배송비·판재 가공·필라멘트·게임패드 별도) | **약 ₩68만** | **약 ₩53만** | **약 ₩24만** |
+출력·가공·조립에 필요한 파일은 전부 [`ready_to_use/`](ready_to_use/) 에 있다 (다이나믹셀 v1.1).
 
-## 문서 지도
-
-| 알고 싶은 것 | 문서 |
+| 하고 싶은 일 | 여는 곳 |
 |---|---|
-| 다이나믹셀 트랙 전체 계획 (결정 사항, 단계별 구현, 시뮬레이션, 학습) | [`plan.md`](plan.md) |
-| **지금 목표: 머리 먼저 완성 (M1)** — 범위·부품·HAT 사양·벤치 순서 | [`plan-head.md`](plan-head.md) |
-| 일반 서보 트랙 계획 (토크 분석, 1.5배 설계, 피드백 개조, Pi 제어, 재학습) | [`plan-hobby-servo.md`](plan-hobby-servo.md) |
-| 부품·가격·구매 링크 (3개 버전 비교, 알리 우선 · 디바이스마트·네이버 최저가 비교 칸) | [`bom/BOM.xlsx`](bom/BOM.xlsx), [`bom/BOM.csv`](bom/BOM.csv), [`bom/BOM_hobby_servo.csv`](bom/BOM_hobby_servo.csv) |
-| **조립 가이드 PDF** (나사 BOM 126개, 16단계, 1:1 하드웨어 도면, 기하 검증) | [`docs/assembly/`](docs/assembly/) |
-| 서보 원점(2048)·혼 방향, 배선도, 부품 배치도, 제어 방법, 시뮬레이션 방법 | [`docs/assembly/OPERATION.md`](docs/assembly/OPERATION.md) |
-| Fusion + Claude로 CAD 재설계하는 방법 | [`cad/FUSION_REDESIGN.md`](cad/FUSION_REDESIGN.md) |
-| 알루미늄 판재 가공 부품 (DXF) | [`cad/plates/`](cad/plates/) |
-| 원본 CAD 자료 (MJCF·STL·관절 프레임) | [`cad/reference/`](cad/reference/) |
-| 서보 ID·레지스터·버스·전원 사양 | [`docs/hardware-notes.md`](docs/hardware-notes.md) |
-| IMU 브리지 보드(버스 ID 200) 펌웨어 사양 | [`firmware/imu_to_dxl/`](firmware/imu_to_dxl/) |
-| 자작 HAT 보드 계획 | [`hardware/hat/`](hardware/hat/) |
-| 모델 점검·렌더 스크립트 | [`sim/`](sim/) |
-| 학습 명령·실험 기록 | [`training/`](training/) |
-| Windows 실행 파일(.bat) 목록 | [`bat/README.md`](bat/README.md) |
+| 3D 프린터로 출력 | [`ready_to_use/print_stl/`](ready_to_use/print_stl/) — STL 26개, 출력 방향으로 놓여 있음 |
+| 부품 하나를 CAD로 열기 | [`ready_to_use/parts_step/`](ready_to_use/parts_step/) — STEP 26개 |
+| 로봇 전체를 CAD로 열기 | [`ready_to_use/assembly_step/`](ready_to_use/assembly_step/) — STEP 1개 |
+| 알루미늄 판 가공 주문 | [`ready_to_use/cnc_plates/`](ready_to_use/cnc_plates/) — 판 4종의 `step/` `dxf/` `drawings_pdf/` |
+| 조립 | [조립 가이드 PDF](ready_to_use/assembly_guide/Microduck_Assembly_Guide.pdf) |
+| 부품 구매 | [`bom/BOM.xlsx`](bom/BOM.xlsx) |
+| Windows에서 실행 | `START_HERE.bat` 더블클릭 — [.bat 파일 설명](bat/README.md) |
 
-## 현재 상태 (2026-10-30)
+출력 수량·재질·가공 수량은 [`ready_to_use/README.md`](ready_to_use/README.md) 에 있다.
 
-**완료**
-- 원본 조사: Pollen 런타임·학습 코드에서 하드웨어 사양 정리 (서보 버스, IMU 블록, 레지스터, 전원)
-- 원본 CAD 자료 확보: MJCF·STL 43종, 부품 치수표, 관절 위치·축·링크 길이
-- BOM 3개 버전 (구매 링크, 가격 확인/추정 구분, 환율·예비 입력칸). 구매 원칙: 알리에서 최저가면 알리, 국내는 디바이스마트·네이버 중 싼 곳 — 품목마다 세 곳 링크와 가격 입력칸, 입력하면 최저 구매처 자동 선택
-- 판재 4종 DXF (트랙 A)
-- 모델 점검 도구 (질량, 자세 유지 토크 vs 서보 5종)
-- 계획 문서 3종 (트랙 A, 트랙 B, Fusion 재설계)
-- 조립 가이드 PDF (트랙 A, 원본 CAD에서 나사 규격·수량 계산) + 독립 기하 검증 ([`docs/assembly/VERIFICATION.md`](docs/assembly/VERIFICATION.md))
+## 현재 상태 (2026-12-27)
 
-**결정 사항** — 자세한 내용은 [`plan.md`](plan.md) 1절
+지금은 **다이나믹셀 버전만** 작업하고, 그중 **머리를 먼저** 완성한다 ([`plan-head.md`](plan-head.md)).
 
-| ID | 내용 | 상태 |
-|---|---|---|
-| D1 | 서보 전원: 2S 직결(원본) vs 5 V 강압 | 미정 — 서보 1개 발열 시험 후 |
-| D2 | 몸통 IMU: 버스 ID 200 브리지 자작 vs SBC 직결 | 미정 (권장: 브리지 자작) |
-| D3 | 서보 인터페이스: U2D2/CP2102 → 자작 HAT | 미정 (권장: 단계적) |
-| D4 | CAD 도구 | **Fusion + Claude** |
-| — | 트랙 선택 (A 오리지널 / A 저렴 / B) | 미정 |
+| 항목 | 상태 |
+|---|---|
+| 출력 부품 26종 | v1.1 설계 완료 (0.4 노즐, ABS·PETG, 발바닥은 TPU). 시험 출력 전 |
+| CNC 판 4종 7장 | 도면·STEP·DXF 최종 확인 (A6061-T6). 주문 전 확인은 [`cnc/README.md`](cad/redesign/dynamixel/cnc/README.md) |
+| 전체 조립 | v1.1 어셈블리 STEP 완료 |
+| 조립 가이드 | PDF 35쪽, 나사 126개 계산·검증 |
+| 보유 서보 | XL330-M288-T 6개, XL330-M077-T 3개 |
+| 자작 HAT, IMU 브리지 | 사양만 정리, 제작 전 |
+| 일반 서보·MG996R 버전 | v1.0에서 멈춤, 나중에 갱신 |
 
-**주의**
-- ⚠ Radxa Zero 3W: 확인한 판매처 전부 품절 (트랙 A). Pi Zero 2W도 일부 품절 (트랙 B).
-- ⚠ XL330: 로보티즈 공식몰 준비기간 40일 → 트랙 A라면 가장 먼저 주문.
-- ⚠ 원본 Onshape 문서 공개 여부 미확인 — 링크는 [`cad/reference/README.md`](cad/reference/README.md).
+다음 할 일: 공차 쿠폰 출력 → `bottom_head_shell` 시험 출력 → 머리 출력물 9종 → 머리 보드·카메라·서보 벤치 시험.
 
-## 다음 할 일
+## 버전 비교
 
-1. **트랙 결정** (A 오리지널 / A 저렴 / B). 돈이 들지 않는 시뮬레이션부터 먼저 해 보고 정해도 된다.
-2. **시뮬레이션·학습 환경 구축** — 비용 0원 ([`plan.md`](plan.md) 3.0절, 6절)
-3. **Fusion MCP 연결 확인** — 개인용 라이선스에서 켜지는지 ([`cad/FUSION_REDESIGN.md`](cad/FUSION_REDESIGN.md) 1절)
-4. 서보 1–2개만 먼저 사서 실측·특성 시험 (트랙 A: 발열 / 트랙 B: 가변저항 개조)
-5. Fusion에서 관절 스켈레톤 → 발·발목부터 설계 시작
+| | 다이나믹셀 (오리지널) | 다이나믹셀 (저렴) | 일반 서보 | MG996R |
+|---|---|---|---|---|
+| 서보 | XL330-M288-T 15개 | XL330-M288-T 14개 ※ | MG996R + MG90S | MG996R 14개 |
+| 크기 | 25 cm | 25 cm | 약 37 cm (1.5배) | 약 37 cm (1.5배) |
+| 제어기 | Radxa Zero 3W | Radxa Zero 3W | Raspberry Pi Zero 2W | 일반 서보와 같음 |
+| 재료비 | 약 ₩68만 | 약 ₩53만 | 약 ₩24만 | 계산 안 함 |
+| 설계 파일 | [`dynamixel/`](cad/redesign/dynamixel/) | 같음 | [`hobby_servo/`](cad/redesign/hobby_servo/) | [`mg996r/`](cad/redesign/mg996r/) |
 
-## 설치와 실행 (Windows)
-
-1. [`install_microduck_to_desktop.bat`](install_microduck_to_desktop.bat)을 내려받아 더블클릭
-   → **바탕화면에 `Microduck` 폴더**가 생기고 (git clone), Python 환경 설치, 바탕화면 바로가기 `Microduck - START` 생성.
-   Git이 없으면 winget으로 설치를 시도하고, 그것도 안 되면 ZIP으로 받는다.
-2. 이후엔 **`START_HERE.bat`** (또는 바로가기) 하나로 모든 기능을 메뉴에서 실행. 목록: [`bat/README.md`](bat/README.md)
-
-```
-Desktop\Microduck\
-├── START_HERE.bat          ← 메인 메뉴
-├── bat\                    ← 기능별 .bat (00 setup ~ 10 train)
-├── (이 저장소의 모든 폴더: bom, cad, sim, docs …)
-├── external\               ← 메뉴 8: 참고 저장소 (git 제외)
-├── logs\  renders\         ← 점검 결과, 렌더 이미지 (git 제외)
-└── .venv\                  ← Python 환경 (git 제외)
-```
-
-### 명령줄로 (Linux / macOS / Windows 공통)
-
-```bash
-uv sync                                                        # 환경 설치 (pyproject.toml)
-uv run python -m mujoco.viewer --mjcf=cad/reference/microduck/scene.xml
-uv run python sim/check_model.py --servo mg90s --vin 6.0       # xl330 | mg90s | sg90 | mg996r
-uv run python bom/build_bom.py
-uv run python cad/tools/plates_to_dxf.py
-uv run python cad/tools/extract_joint_frames.py --scale 1.5 --out cad/hobby_servo/reference_1.5x
-```
+재료비는 배송비·판재 가공·필라멘트·게임패드를 뺀 값이다.
+※ 저렴한 버전도 서보를 15개로 맞추기로 정했다 (2026-12). BOM과 금액에는 아직 반영하지 않았다.
 
 ## 폴더 구조
 
 ```
 microduck/
-├── README.md                 ← 이 문서 (전체 허브)
-├── START_HERE.bat            ← Windows 메인 메뉴
-├── install_microduck_to_desktop.bat ← 바탕화면 설치
-├── bat/                      ← 기능별 .bat
-├── pyproject.toml, uv.lock   ← Python 환경 정의
-├── plan.md                   ← 트랙 A 다이나믹셀 계획
-├── plan-hobby-servo.md       ← 트랙 B 일반 서보 계획
-├── bom/                      ← build_bom.py(원본 데이터) → BOM.xlsx·BOM.csv·BOM_hobby_servo.csv
-├── cad/
-│   ├── FUSION_REDESIGN.md    ← Fusion + Claude 재설계 방법
-│   ├── reference/            ← Pollen 원본 (수정 금지) + 치수표·관절 프레임
-│   ├── plates/dynamixel/     ← 판재 DXF·PNG
-│   ├── fusion/               ← Fusion API 스크립트, 매개변수 CSV (1배·1.5배)
-│   ├── redesign/             ← 트랙 A 결과물 (예정)
-│   ├── hobby_servo/          ← 트랙 B 결과물 + 1.5배 기준 치수
-│   └── tools/                ← parts_table.py, plates_to_dxf.py, extract_joint_frames.py
-├── sim/                      ← check_model.py, render.py
-├── firmware/imu_to_dxl/      ← IMU 브리지 사양
-├── hardware/hat/             ← 자작 HAT (예정)
-├── training/                 ← 학습 실험 기록
-└── docs/                     ← hardware-notes.md, images/
+├── START_HERE.bat                     Windows 메인 메뉴 (여기부터)
+├── install_microduck_to_desktop.bat   처음 설치할 때 한 번
+│
+├── ready_to_use/                      ★ 바로 쓰는 파일
+│   ├── print_stl/                     3D 프린트용 STL
+│   ├── parts_step/                    부품별 STEP
+│   ├── assembly_step/                 전체 조립 STEP
+│   ├── cnc_plates/                    CNC 판: step/ dxf/ drawings_pdf/
+│   └── assembly_guide/                조립 가이드 PDF
+│
+├── bat/                               메뉴가 부르는 .bat 파일과 설명
+├── bom/                               부품 목록·가격·구매 링크
+│
+├── cad/                               설계 원본
+│   ├── redesign/                      재설계 결과
+│   │   ├── dynamixel/                 v1.0, v1.1(최신), cnc
+│   │   ├── hobby_servo/               일반 서보 v1.0
+│   │   ├── mg996r/                    MG996R v1.0
+│   │   └── tools/                     설계·검증 스크립트
+│   ├── reference/                     Pollen 원본 (수정 금지)
+│   ├── fusion/                        Fusion 스크립트, 매개변수
+│   ├── plates/                        원본에서 뽑은 판 외곽 (주문용 아님)
+│   ├── hobby_servo/                   1.5배 기준 치수
+│   └── tools/                         치수 추출, ready_to_use 갱신
+│
+├── docs/                              조립 가이드 원본, 하드웨어 메모, 설계 기록
+├── sim/                               모델 점검, 렌더
+├── training/                          학습 명령, 실험 기록
+├── firmware/imu_to_dxl/               IMU 브리지 보드 사양
+├── hardware/hat/                      자작 HAT 계획
+│
+├── plan.md                            다이나믹셀 전체 계획
+├── plan-head.md                       머리 먼저 만들기 (지금 목표)
+├── plan-hobby-servo.md                일반 서보 계획
+└── pyproject.toml, uv.lock            Python 환경
 ```
+
+`external/`(참고 저장소), `logs/`, `renders/`, `.venv/`, `local_archive/`, `*.f3d` 는 PC에만 생기고 GitHub에 올라가지 않는다.
+
+**이름 규칙:** 새 폴더와 파일은 영어로 짓고 숫자로 시작하지 않는다 (베어링 품번 `623ZZ` 같은 이름은 예외).
+
+## 설치와 실행 (Windows)
+
+1. [`install_microduck_to_desktop.bat`](install_microduck_to_desktop.bat) 을 내려받아 더블클릭한다. 바탕화면에 `Microduck` 폴더와 바로가기가 생긴다.
+2. 그다음부터는 `START_HERE.bat` 만 쓴다. GitHub의 최신 파일은 메뉴 **7** 로 받는다.
+
+### 명령줄 (Windows / Linux / macOS)
+
+```bash
+uv sync                                                    # Python 환경 설치
+uv run python -m mujoco.viewer --mjcf=cad/reference/microduck/scene.xml
+uv run python sim/check_model.py --servo xl330 --vin 7.4   # xl330 | mg90s | sg90 | mg996r
+uv run python bom/build_bom.py                             # BOM 다시 만들기
+uv run python cad/tools/collect_ready_files.py             # ready_to_use 갱신 (--check 는 비교만)
+```
+
+## 문서
+
+| 알고 싶은 것 | 문서 |
+|---|---|
+| 전체 계획, 결정 사항, 시뮬레이션, 학습 | [`plan.md`](plan.md) |
+| 머리 먼저 만들기: 범위, 부품, 시험 순서 | [`plan-head.md`](plan-head.md) |
+| 일반 서보 버전 계획 | [`plan-hobby-servo.md`](plan-hobby-servo.md) |
+| 출력 설정(온도·서포트·브림)과 v1.1에서 바뀐 점 | [`cad/redesign/dynamixel/v1.1/README.md`](cad/redesign/dynamixel/v1.1/README.md) |
+| 조립 가이드 설명과 검증 | [`docs/assembly/`](docs/assembly/) |
+| 서보 원점, 혼 방향, 배선, 제어 | [`docs/assembly/OPERATION.md`](docs/assembly/OPERATION.md) |
+| 서보 ID, 레지스터, 버스, 전원 | [`docs/hardware-notes.md`](docs/hardware-notes.md) |
+| Fusion에서 재설계하는 방법 | [`cad/FUSION_REDESIGN.md`](cad/FUSION_REDESIGN.md) |
+| 날짜별 설계 기록 | [`docs/design-log.md`](docs/design-log.md) |
+| IMU 브리지 / 자작 HAT | [`firmware/imu_to_dxl/`](firmware/imu_to_dxl/) / [`hardware/hat/`](hardware/hat/) |
 
 ## 출처와 라이선스
 
 - 원본: [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) (Apache-2.0),
   [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) (코드 Apache-2.0).
-- `cad/reference/**/*.stl`, `cad/plates/**`와 그 수정본: **CC BY-NC-SA 4.0**, © Pollen Robotics — 비상업 용도 전용.
+- `cad/reference/**/*.stl`, `cad/plates/**` 와 그 수정본(`cad/redesign/`, `ready_to_use/` 의 형상 포함): **CC BY-NC-SA 4.0**, © Pollen Robotics — 비상업 용도 전용.
 - 참고 프로젝트: [Open Duck Mini](https://github.com/apirrone/Open_Duck_Mini) (저장소 Apache-2.0, CAD 라이선스 확인 필요).
 - 이 저장소는 Pollen Robotics / Hugging Face와 관련이 없는 개인 프로젝트다.

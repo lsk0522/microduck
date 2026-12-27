@@ -4,7 +4,7 @@
 
 ## 완료
 - Fusion `개인/microduck_hobby_servo_v1.0/1_microduck_hobby_servo_v1.0` 저장 (몸체 15, 관절 14, 출력 18 + 셸 9 + 구매품 42 + 전장 10)
-- 바탕화면 `마이크로덕_설계/2_일반서보_MG996R+MG90S_v1.0.f3d`
+- PC `ready_to_use/fusion_f3d/old_v1.0/hobby_servo_v1.0.f3d` (저장소 밖)
 - 배치 간섭 0, 실제 메시 간섭 새 간섭 0 (33자세), 관절 14/14, 구매품 위치 42/42, check_model STAND 유지
 - BOM, MJCF, 어셈블리 STEP(.zip)
 - 관절 버그 수정: 점 기하 + 사용자 축(선)은 선을 무시하고 Z축으로 돌았음 → 선 기하 + Z축 (`hobby_10_build.py joints()`)

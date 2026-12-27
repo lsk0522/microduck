@@ -10,3 +10,7 @@ outputs/
 .DS_Store
 external/
 renders/
+# PC 전용: Fusion 원본(큰 파일), 예전 작업 보관, 바로가기
+*.f3d
+local_archive/
+*.lnk

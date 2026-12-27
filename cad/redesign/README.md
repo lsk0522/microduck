@@ -1,27 +1,31 @@
-# 재설계 (트랙 A — 다이나믹셀)
+# 재설계 결과
 
-작업 방법: [`../FUSION_REDESIGN.md`](../FUSION_REDESIGN.md). 트랙 B(일반 서보) 결과물은 `../hobby_servo/`에 같은 구조로 둔다.
+출력·가공에 바로 쓰는 파일만 필요하면 [`../../ready_to_use/`](../../ready_to_use/) 를 연다. 여기는 원본이다.
+작업 방법: [`../FUSION_REDESIGN.md`](../FUSION_REDESIGN.md)
 
-`plan.md` §4의 규칙을 따른다. 요약:
+```
+redesign/
+├── dynamixel/          다이나믹셀 XL330 (원본 크기)
+│   ├── v1.0/           원작과 같은 형상: parts, drawings, mjcf, verify, BOM
+│   ├── v1.1/           ★ 최신. FDM 출력용으로 고친 판: print, parts, assembly, verify
+│   └── cnc/            판 4종 주문용 STEP·DXF·도면
+├── hobby_servo/v1.0/   일반 서보 (MG996R + MG90S, 1.5배)
+├── mg996r/v1.0/        14축 전부 MG996R (1.5배)
+└── tools/              설계·검증 스크립트
+```
+
+`v1.1` 이나 `cnc` 를 고친 뒤에는 `uv run python cad/tools/collect_ready_files.py` 로 `ready_to_use/` 도 맞추고 함께 커밋한다.
+
+## 설계 규칙 (`plan.md` §4)
 
 - 관절 이름·순서·회전 방향·가동 범위는 원본(`../reference/microduck/robot_walk.xml`)과 동일하게 유지.
 - HOME 자세에서 무게중심이 발목 축 위.
 - 질량은 실측값을 MJCF에 기입.
 
-## 폴더 규칙
-
-```
-redesign/
-├── step/        # 부품 STEP (Fusion/Onshape 원본에서 내보냄)
-├── stl/         # 출력용 STL (방향·공차 반영본)
-├── mjcf/        # Fusion 내보내기(robot.json) → json_to_mjcf.py 결과 (robot_*.xml, scene*.xml, assets/)
-└── CHANGELOG.md # 원본 대비 변경점, 질량 변화
-```
-
 ## 검증
 
 ```bash
-uv run --with mujoco --with trimesh python sim/check_model.py cad/redesign/mjcf/scene_allcollisions.xml
+uv run --with mujoco --with trimesh python sim/check_model.py cad/redesign/dynamixel/v1.0/mjcf/scene_allcollisions.xml
 ```
 
 ## 라이선스

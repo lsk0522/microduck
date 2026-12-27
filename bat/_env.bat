@@ -6,11 +6,11 @@ set "PATH=%USERPROFILE%\.local\bin;%PATH%"
 cd /d "%MD_ROOT%"
 where uv >nul 2>nul
 if errorlevel 1 (
-  echo [!] uv is not installed yet. Run "bat\00_setup.bat" first.
+  echo [!] uv is not installed yet. Run "bat\setup.bat" first.
   exit /b 1
 )
 if not exist "%MD_ROOT%\.venv" (
-  echo [!] Python environment not found. Run "bat\00_setup.bat" first.
+  echo [!] Python environment not found. Run "bat\setup.bat" first.
   exit /b 1
 )
 exit /b 0

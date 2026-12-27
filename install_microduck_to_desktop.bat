@@ -64,6 +64,6 @@ git -C "%TARGET%" pull --ff-only
 echo.
 echo Creating Desktop shortcut "Microduck" ...
 powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $env:DESKTOP 'Microduck - START.lnk')); $s.TargetPath=(Join-Path $env:TARGET 'START_HERE.bat'); $s.WorkingDirectory=$env:TARGET; $s.Save()"
-call "%TARGET%\bat\00_setup.bat"
+call "%TARGET%\bat\setup.bat"
 start "" "%TARGET%"
 endlocal
