@@ -6,7 +6,7 @@ call "%~dp0_env.bat" || (pause & exit /b 1)
 echo ================================================
 echo  Render model images (iso / front / side)
 echo ================================================
-set "XML=cad\reference\microduck\scene_allcollisions.xml"
+set "XML=sim\models\microduck\scene_allcollisions.xml"
 set /p X=Scene XML [Enter = original model]: 
 if not "%X%"=="" set "XML=%X%"
 if not exist renders mkdir renders

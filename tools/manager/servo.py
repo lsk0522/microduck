@@ -35,7 +35,7 @@ def _joints() -> list[Joint]:
     ko = {10: "오른 고관절 요", 11: "오른 고관절 롤", 12: "오른 고관절 피치", 13: "오른 무릎", 14: "오른 발목",
           20: "왼 고관절 요", 21: "왼 고관절 롤", 22: "왼 고관절 피치", 23: "왼 무릎", 24: "왼 발목",
           30: "목 피치", 31: "머리 피치", 32: "머리 요", 33: "머리 롤"}
-    data = json.loads((ui.ROOT / "docs/assembly/data/servo_zero.json").read_text(encoding="utf-8"))
+    data = json.loads((ui.ROOT / "hardware/assembly/data/servo_zero.json").read_text(encoding="utf-8"))
     out = [Joint(d["id"], d["joint"], ko[d["id"]], *d["range_deg"], d["default_rad"], d["homing_offset"]) for d in data]
     out.append(Joint(34, "mouth", "부리", -5.0, 30.0, 0.0, 0, M077))
     out += [Joint(n, f"spare_{n}", f"예비 {n - 40}", -90.0, 90.0, 0.0, 0, 0, True) for n in (41, 42, 43)]

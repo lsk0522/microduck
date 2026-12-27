@@ -45,7 +45,7 @@ def update() -> None:
     if not shutil.which("git"):
         raise RuntimeError("git이 없습니다. https://git-scm.com/download/win 에서 설치해 주세요.")
     if not (ui.ROOT / ".git").exists():
-        raise RuntimeError("이 폴더는 GitHub에서 받은 폴더가 아닙니다. install_microduck_to_desktop.bat으로 다시 설치해 주세요.")
+        raise RuntimeError("이 폴더는 GitHub에서 받은 폴더가 아닙니다. bat 폴더의 install_microduck_to_desktop.bat으로 다시 설치해 주세요.")
     print("확인하는 중...")
     git("fetch", "--quiet")
     count = int(git("rev-list", "--count", "HEAD..@{u}"))
@@ -131,19 +131,19 @@ def tools() -> None:
         ("1", "3D 모델 보기 (MuJoCo)", lambda: bat("view_model.bat")),
         ("2", "무게와 모터 힘 계산", lambda: bat("check_torque.bat")),
         ("3", "부품표(BOM) 다시 만들고 Excel로 열기", lambda: bat("build_bom.bat")),
-        ("4", "판재 외곽 DXF 다시 뽑기 (주문용은 ready_to_use)", lambda: bat("plates_dxf.bat")),
+        ("4", "판재 외곽 DXF 다시 뽑기 (주문용은 hardware/cnc_machining)", lambda: bat("plates_dxf.bat")),
         ("5", "관절 위치 뽑기 (Fusion용)", lambda: bat("joint_frames.bat")),
         ("6", "모델 그림 저장", lambda: bat("render_images.bat")),
         ("8", "참고 저장소 받기", lambda: bat("get_reference_repos.bat")),
         ("9", "걷기 정책 시뮬레이션 (시험 기능)", lambda: bat("policy_sim.bat")),
         ("10", "걷기 학습 (Linux/WSL2)", lambda: bat("train_walk.bat")),
         ("11", "조립 가이드 PDF 다시 만들기", lambda: bat("assembly_guide.bat")),
-        ("12", "ready_to_use 폴더 다시 모으기", lambda: bat("collect_files.bat")),
+        ("12", "부품 STEP 한 폴더로 모으기", lambda: bat("collect_files.bat")),
     ])
 
 
 def open_guide() -> None:
-    path = ui.ROOT / "docs/assembly/Microduck_Assembly_Guide.pdf"
+    path = ui.ROOT / "hardware/assembly/Microduck_Assembly_Guide.pdf"
     os.startfile(path) if os.name == "nt" else print(path)
 
 

@@ -15,11 +15,11 @@ echo  5  XL330 servo test bench
 echo  6  Other scene XML (type a path)
 echo.
 set /p SEL=Select [1-6]: 
-if "%SEL%"=="1" set "XML=cad\reference\microduck\scene.xml"
-if "%SEL%"=="2" set "XML=cad\reference\microduck\scene_allcollisions.xml"
-if "%SEL%"=="3" set "XML=cad\reference\microduck\scene_rollers.xml"
-if "%SEL%"=="4" set "XML=cad\reference\microduck\scene_walk.xml"
-if "%SEL%"=="5" set "XML=cad\reference\xl330_test_bench\scene.xml"
+if "%SEL%"=="1" set "XML=sim\models\microduck\scene.xml"
+if "%SEL%"=="2" set "XML=sim\models\microduck\scene_allcollisions.xml"
+if "%SEL%"=="3" set "XML=sim\models\microduck\scene_rollers.xml"
+if "%SEL%"=="4" set "XML=sim\models\microduck\scene_walk.xml"
+if "%SEL%"=="5" set "XML=sim\models\xl330_test_bench\scene.xml"
 if "%SEL%"=="6" set /p XML=Path to scene XML: 
 if not defined XML (
   echo Invalid selection.

@@ -44,14 +44,14 @@
 실물 확인 상태 (2026-12-27): 가상 모터로만 시험했다. 실제 U2D2와 모터, 로봇 보드에서는 아직 돌려 보지 않았다.
 프로그램 시험: `uv run --with pytest pytest tools/manager/tests`
 
-## 맨 위 폴더의 파일
+## 직접 더블클릭하는 파일
 
-| 파일 | 하는 일 |
-|---|---|
-| `START_HERE.bat` | 메인 메뉴. 처음 실행하면 필요한 환경도 설치한다 |
-| `install_microduck_to_desktop.bat` | 새 PC에 처음 설치할 때만 쓴다. 바탕화면에 저장소를 받고 바로가기를 만든 뒤 `setup.bat` 을 실행한다. 이미 설치한 PC에서는 필요 없다 (바탕화면이 OneDrive에 있으면 그쪽에 하나 더 생길 수 있음) |
+| 파일 | 위치 | 하는 일 |
+|---|---|---|
+| `START_HERE.bat` | 저장소 맨 위 | 메인 메뉴. 처음 실행하면 필요한 환경도 설치한다. 바탕화면 바로가기가 이 위치를 가리키므로 옮기지 않는다 |
+| `install_microduck_to_desktop.bat` | `bat\` | 새 PC에 처음 설치할 때만 쓴다. 바탕화면에 저장소를 받고 바로가기를 만든 뒤 `setup.bat` 을 실행한다. 이미 설치한 PC에서는 필요 없다 (바탕화면이 OneDrive에 있으면 그쪽에 하나 더 생길 수 있음) |
 
-## `bat` 폴더의 파일
+## 메뉴가 부르는 파일
 
 번호는 START_HERE 메뉴 **10** 안의 번호다. 조립 가이드 등 다른 문서의 "START_HERE 1번", "START_HERE 11" 도 메뉴 10 안의 번호다.
 
@@ -62,21 +62,21 @@
 | — | `setup.bat` | uv(파이썬 관리 도구)와 `.venv` 환경을 설치하고 확인 (메뉴 2) | 인터넷 | 없음 |
 | 1 | `view_model.bat` | MuJoCo 3D 창으로 로봇 모델 보기. 장면 5개 중 선택하거나 경로 입력 | 환경 | 없음 |
 | 2 | `check_torque.bat` | 서보·전압·자세를 골라 무게와 버티는 힘 계산. 결과는 `logs\` | 환경 | 없음 |
-| 3 | `build_bom.bat` | 부품 목록을 다시 만들고 Excel로 열기 | Excel 닫기 | **`bom\BOM.xlsx`, CSV** |
-| 4 | `plates_dxf.bat` | 원본 메시에서 판 외곽 DXF를 다시 뽑기. **주문용 아님**, 주문용은 `ready_to_use\cnc_plates` | 환경 | `cad\plates\dynamixel` |
-| 5 | `joint_frames.bat` | 관절 위치·축·링크 길이를 뽑아 Fusion 매개변수 CSV로 저장 (1배, 1.5배) | 환경 | `cad\reference`, `cad\hobby_servo`, `cad\fusion\params` 의 CSV·JSON |
+| 3 | `build_bom.bat` | 부품 목록을 다시 만들고 Excel로 열기 | Excel 닫기 | **`hardware\bom\BOM.xlsx`, CSV** |
+| 4 | `plates_dxf.bat` | 원본 메시에서 판 외곽 DXF를 다시 뽑기. **주문용 아님**, 주문용은 `hardware\cnc_machining` | 환경 | `hardware\design\plates\dynamixel` |
+| 5 | `joint_frames.bat` | 관절 위치·축·링크 길이를 뽑아 Fusion 매개변수 CSV로 저장 (1배, 1.5배) | 환경 | `hardware\design\reference`, `hardware\design\reference_1.5x`, `tools\fusion\params` 의 CSV·JSON |
 | 6 | `render_images.bat` | 모델을 세 방향에서 그린 이미지 저장 (`renders\`) | 환경 | 없음 |
 | — | `update.bat` | 메뉴가 안 열릴 때만 쓰는 업데이트. 평소에는 메뉴 1 | Git, 인터넷 | GitHub와 같게 맞춤 |
 | 8 | `get_reference_repos.bat` | 참고 저장소 3개를 `external\` 에 받기 | Git, 인터넷 | 없음 |
 | 9 | `policy_sim.bat` | 학습된 걷기 정책(`.onnx`)을 키보드로 조종. Windows에서는 실험적 | 8 | 없음 |
 | 10 | `train_walk.bat` | 걷기 학습. 내 GPU 또는 Hugging Face Jobs(**유료**) | 8, NVIDIA GPU | 없음 |
-| 11 | `assembly_guide.bat` | 조립 가이드 PDF 다시 만들기. 구멍·나사 재계산은 선택 | 인터넷 | `docs\assembly` |
-| 12 | `collect_files.bat` | 설계가 바뀐 뒤 `ready_to_use` 를 최신 파일로 다시 채우기 | 환경 | `ready_to_use` |
+| 11 | `assembly_guide.bat` | 조립 가이드 PDF 다시 만들기. 구멍·나사 재계산은 선택 | 인터넷 | `hardware\assembly` |
+| 12 | `collect_files.bat` | 설계가 바뀐 뒤 부품 STEP을 `step_files\parts` 한 폴더로 다시 모으기 | 환경 | `hardware\design\step_files\parts` |
 | — | `_env.bat` | 다른 파일이 함께 쓰는 설정. 직접 실행하지 않는다 | — | 없음 |
 
 ## 주의할 점
 
 - **메뉴 10 → 3:** `BOM.xlsx` 를 새로 덮어쓴다. Excel에 직접 적은 가격은 사라지므로 먼저 다른 이름으로 저장한다.
-- **메뉴 10 → 9·10:** Pollen의 `microduck_rl` 이 Linux + CUDA 기준이라 Windows에서 설치가 실패할 수 있다. Ubuntu나 WSL2에서 [`plan.md`](../plan.md) 6절 명령을 쓴다.
+- **메뉴 10 → 9·10:** Pollen의 `microduck_rl` 이 Linux + CUDA 기준이라 Windows에서 설치가 실패할 수 있다. Ubuntu나 WSL2에서 [`plan.md`](../hardware/docs/plan.md) 6절 명령을 쓴다.
 - **`logs\` 안의 `.bat`, `.cmd`:** 예전 시험과 커밋에 쓴 파일이다. `*_commit.cmd`, `design_push.cmd` 는 GitHub에 바로 올리므로 실행하지 않는다.
 - 배치 파일 안의 메시지는 글자가 깨지지 않게 영어만 쓴다.

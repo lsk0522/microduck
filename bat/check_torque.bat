@@ -20,7 +20,7 @@ set "KEY=STAND"
 set /p K=Select pose [1-3, default 1]: 
 if "%K%"=="2" set "KEY=SIT"
 if "%K%"=="3" set "KEY=FOLD"
-set "XML=cad\reference\microduck\scene_allcollisions.xml"
+set "XML=sim\models\microduck\scene_allcollisions.xml"
 set /p X=Model XML [Enter = original model]: 
 if not "%X%"=="" set "XML=%X%"
 if not exist logs mkdir logs

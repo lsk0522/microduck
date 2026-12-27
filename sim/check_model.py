@@ -2,7 +2,7 @@
 
 사용법:
     python sim/check_model.py                               # 원본 레퍼런스 모델
-    python sim/check_model.py cad/redesign/robot.xml        # 재설계 모델
+    python sim/check_model.py hardware/design/dynamixel/v1.0/mjcf/scene_allcollisions.xml  # 재설계 모델
     python sim/check_model.py --vin 5.0                     # 5V 레일 가정
     python sim/check_model.py --servo mg90s --vin 6.0       # 일반 서보로 바꿨을 때 여유율
 
@@ -30,7 +30,7 @@ import mujoco
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_XML = ROOT / "cad/reference/microduck/scene_allcollisions.xml"
+DEFAULT_XML = ROOT / "sim/models/microduck/scene_allcollisions.xml"
 STALL_5V = 0.52  # N·m
 RATED_RATIO = 0.20
 KGFCM = 0.0980665

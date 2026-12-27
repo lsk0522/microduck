@@ -1,6 +1,12 @@
-# 시뮬레이션 도구
+# 시뮬레이션 (SIM)
 
-자세한 계획은 [`../plan.md`](../plan.md) §5.
+가상 환경에서 로봇을 움직여 보고 무게와 필요한 힘을 확인한다.
+
+| 폴더 | 내용 |
+|---|---|
+| [`models/`](models/) | MuJoCo 로봇 모델 (Pollen 원본, 수정 금지) |
+
+자세한 계획은 [`../hardware/docs/plan.md`](../hardware/docs/plan.md) §5.
 
 | 스크립트 | 용도 |
 |---|---|
@@ -9,17 +15,17 @@
 
 ```bash
 # 모델 보기 (GUI)
-uv run --with mujoco python -m mujoco.viewer --mjcf cad/reference/microduck/scene.xml
+uv run --with mujoco python -m mujoco.viewer --mjcf sim/models/microduck/scene.xml
 
 # 점검
 uv run --with mujoco --with trimesh python sim/check_model.py
 uv run --with mujoco --with trimesh python sim/check_model.py --key SIT --vin 5.0
 uv run --with mujoco --with trimesh python sim/check_model.py --servo mg90s --vin 6.0   # 일반 서보 여유율
-uv run --with mujoco --with trimesh python sim/check_model.py cad/redesign/mjcf/scene_allcollisions.xml
+uv run --with mujoco --with trimesh python sim/check_model.py hardware/design/dynamixel/v1.0/mjcf/scene_allcollisions.xml
 
 # 렌더 (헤드리스 서버는 MUJOCO_GL=osmesa 또는 egl)
 MUJOCO_GL=egl uv run --with mujoco --with pillow python sim/render.py \
-    cad/reference/microduck/scene_allcollisions.xml docs/images/microduck
+    sim/models/microduck/scene_allcollisions.xml hardware/docs/images/microduck
 ```
 
 `check_model.py`는 MJCF의 PD 근사 액추에이터를 단단한 PD(kp 10)로 바꾸고 출력을 정지 토크로 제한해
